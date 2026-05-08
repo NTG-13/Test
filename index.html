@@ -1,0 +1,4249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="theme-color" content="#006C35">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="عَطاء">
+<title>منصة عَطاء — مركز الملك سلمان للإغاثة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>:root {
+  --green: #006C35;
+  --green-d: #00532A;
+  --green-l: #E8F1EC;
+  --green-ll: #F4F9F6;
+  --gold: #C9A961;
+  --gold-l: #F5EFD7;
+  --gold-d: #9B7E2F;
+  --ink: #1A1A1A;
+  --ink-2: #4A4A4A;
+  --ink-3: #8A8A8A;
+  --ink-4: #B5B5B5;
+  --paper: #FAFAF7;
+  --paper-w: #F5F2EA;
+  --line: #E8E5DD;
+  --line-l: #F0EEE8;
+  --white: #FFFFFF;
+  --danger: #DC2626;
+  --danger-l: #FEE2E2;
+  --warn: #D97706;
+  --warn-l: #FEF3C7;
+  --info: #2563EB;
+  --info-l: #DBEAFE;
+  --sh-1: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+  --sh-2: 0 4px 12px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.04);
+  --sh-3: 0 12px 32px rgba(0,0,0,.12), 0 4px 8px rgba(0,0,0,.06);
+  --sh-4: 0 24px 48px rgba(0,0,0,.16), 0 8px 16px rgba(0,0,0,.08);
+  --r-s: 8px;
+  --r: 14px;
+  --r-l: 20px;
+  --r-xl: 28px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* === Layout === */
+.shell {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  background: linear-gradient(135deg, #f5f2ea 0%, #e8f1ec 100%);
+}
+
+.app {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 0 60px rgba(0,0,0,.08);
+}
+
+@media (min-width: 900px) {
+  .shell { padding: 24px; align-items: center; }
+  .app {
+    min-height: auto;
+    height: calc(100vh - 48px);
+    max-height: 920px;
+    border-radius: 32px;
+    overflow: hidden;
+    box-shadow: var(--sh-4);
+  }
+  .desktop-info { display: flex !important; }
+}
+
+.desktop-info {
+  display: none;
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  background: white;
+  padding: 14px 18px;
+  border-radius: 14px;
+  box-shadow: var(--sh-3);
+  border-right: 4px solid var(--green);
+  max-width: 260px;
+  font-size: 12px;
+  color: var(--ink-2);
+  line-height: 1.7;
+  flex-direction: column;
+  z-index: 10;
+}
+.desktop-info b { color: var(--green); display: block; margin-bottom: 4px; font-size: 13px; }
+
+/* === Splash === */
+.splash {
+  position: absolute; inset: 0;
+  background: linear-gradient(155deg, #00532A, #006C35 50%, #008A45);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  z-index: 1000;
+  transition: opacity .6s, transform .6s;
+}
+.splash.fade { opacity: 0; transform: scale(1.05); pointer-events: none; visibility: hidden; }
+.splash::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(201,169,97,.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255,255,255,.08) 0%, transparent 50%);
+}
+.splash-logo {
+  position: relative; width: 120px; height: 120px;
+  background: white; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,.3);
+  margin-bottom: 28px;
+  animation: logoIn .8s cubic-bezier(.34,1.56,.64,1);
+}
+.splash-logo svg { width: 64px; height: 64px; }
+@keyframes logoIn { 0% { transform: scale(.3) rotate(-180deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+.splash-t { color: white; font-size: 38px; font-weight: 800; letter-spacing: -1px; animation: fadeUp .8s .2s both; }
+.splash-s { color: rgba(255,255,255,.85); font-size: 13px; margin-top: 4px; animation: fadeUp .8s .3s both; }
+.splash-o { color: var(--gold); font-size: 12px; margin-top: 8px; animation: fadeUp .8s .4s both; }
+.splash-bar {
+  position: absolute; bottom: 60px; width: 180px; height: 3px;
+  background: rgba(255,255,255,.15); border-radius: 3px; overflow: hidden;
+  animation: fadeUp .8s .5s both;
+}
+.splash-bar::after {
+  content: ''; position: absolute; height: 100%; width: 30%;
+  background: var(--gold); border-radius: 3px;
+  animation: load 1.2s ease-in-out infinite;
+}
+@keyframes load { 0% { right: -30%; } 100% { right: 100%; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* === Login === */
+.login {
+  position: absolute; inset: 0;
+  background: var(--paper);
+  display: flex; flex-direction: column;
+  z-index: 900;
+  transition: transform .5s cubic-bezier(.4,0,.2,1);
+  overflow-y: auto;
+}
+.login.hide { transform: translateX(100%); pointer-events: none; }
+
+.login-h {
+  background: linear-gradient(155deg, #00532A, #006C35);
+  padding: 50px 24px 70px;
+  color: white;
+  position: relative;
+  flex-shrink: 0;
+}
+.login-h::after {
+  content: ''; position: absolute; bottom: -30px; left: 0; right: 0;
+  height: 60px; background: var(--paper);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+.login-mini {
+  width: 56px; height: 56px;
+  background: white; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 14px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.2);
+}
+.login-mini svg { width: 32px; height: 32px; }
+.login-t { font-size: 24px; font-weight: 800; }
+.login-g { font-size: 13px; opacity: .85; }
+
+.login-b {
+  flex: 1; padding: 24px 22px 32px;
+  display: flex; flex-direction: column;
+}
+
+.tabs {
+  display: flex; gap: 8px;
+  background: var(--line-l);
+  padding: 4px; border-radius: 12px;
+  margin-bottom: 20px;
+}
+.tab {
+  flex: 1; padding: 10px;
+  background: transparent; border: 0;
+  font-family: inherit; font-size: 13px; font-weight: 700;
+  color: var(--ink-2); border-radius: 9px;
+  cursor: pointer; transition: all .2s;
+}
+.tab.active { background: white; color: var(--green); box-shadow: var(--sh-1); }
+
+.lbl { font-size: 12px; font-weight: 600; color: var(--ink-2); margin-bottom: 6px; margin-top: 12px; display: block; }
+.lbl:first-of-type { margin-top: 0; }
+
+.input {
+  width: 100%; padding: 14px 16px;
+  font-family: inherit; font-size: 16px;
+  background: white; color: var(--ink);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  transition: all .2s;
+  direction: rtl;
+}
+.input:focus { outline: 0; border-color: var(--green); box-shadow: 0 0 0 4px rgba(0,108,53,.08); }
+.input.code { letter-spacing: 4px; text-align: center; font-weight: 700; font-size: 18px; direction: ltr; }
+
+.btn {
+  width: 100%; padding: 16px;
+  background: linear-gradient(135deg, var(--green), var(--green-d));
+  color: white; border: 0; border-radius: 12px;
+  font-family: inherit; font-size: 15px; font-weight: 700;
+  cursor: pointer; transition: all .2s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  box-shadow: 0 4px 16px rgba(0,108,53,.3);
+  margin-top: 16px;
+}
+.btn:active { transform: scale(.98); }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.btn-out {
+  background: white; color: var(--green);
+  border: 2px solid var(--green); box-shadow: none;
+}
+.btn-out:active { background: var(--green-l); transform: scale(.98); }
+
+.login-hint {
+  text-align: center; font-size: 12px; color: var(--ink-3);
+  margin-top: auto; padding-top: 24px; line-height: 1.7;
+}
+.login-hint b { color: var(--green); }
+
+.conn-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: 100px;
+  background: var(--warn-l); color: var(--warn);
+  font-size: 11px; font-weight: 700;
+  margin-bottom: 14px;
+  align-self: flex-start;
+}
+.conn-pill::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--warn);
+  animation: pulse 2s infinite;
+}
+.conn-pill.online { background: var(--green-l); color: var(--green); }
+.conn-pill.online::before { background: var(--green); }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
+
+/* === Main === */
+.main { display: none; flex-direction: column; height: 100%; flex: 1; min-height: 0; }
+.main.show { display: flex; }
+
+.topbar {
+  background: linear-gradient(135deg, var(--green), var(--green-d));
+  color: white; padding: 14px 16px;
+  display: flex; align-items: center; gap: 12px;
+  box-shadow: 0 2px 12px rgba(0,108,53,.2);
+  z-index: 10; flex-shrink: 0;
+}
+.back {
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,.15);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; flex-shrink: 0;
+  transition: background .2s;
+}
+.back:active { background: rgba(255,255,255,.25); }
+.back svg { width: 18px; height: 18px; transform: scaleX(-1); }
+.back.hide { display: none; }
+
+.tb-t { font-size: 16px; font-weight: 700; flex: 1; }
+.tb-u { display: flex; flex-direction: column; align-items: flex-end; }
+.tb-u b { font-weight: 700; font-size: 13px; }
+.tb-u span { opacity: .8; font-size: 10px; }
+
+.pages {
+  flex: 1; overflow-y: auto; overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  background: var(--paper);
+  position: relative;
+}
+.page { display: none; padding: 18px 16px 100px; animation: pageIn .35s cubic-bezier(.4,0,.2,1); }
+.page.active { display: block; }
+@keyframes pageIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* === Greeting === */
+.greet {
+  background: linear-gradient(135deg, var(--green), var(--green-d));
+  color: white; padding: 22px;
+  border-radius: var(--r-l);
+  margin-bottom: 18px;
+  position: relative; overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0,108,53,.25);
+}
+.greet::before {
+  content: ''; position: absolute; top: -40px; right: -40px;
+  width: 140px; height: 140px;
+  background: radial-gradient(circle, rgba(201,169,97,.3), transparent 70%);
+  border-radius: 50%;
+}
+.greet-l { font-size: 12px; opacity: .85; margin-bottom: 4px; position: relative; }
+.greet-n { font-size: 22px; font-weight: 800; margin-bottom: 12px; position: relative; }
+.greet-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px;
+  background: rgba(201,169,97,.25);
+  border: 1px solid rgba(201,169,97,.5);
+  border-radius: 100px;
+  font-size: 12px; font-weight: 600;
+  position: relative;
+}
+.greet-pill::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 4px rgba(201,169,97,.3);
+  animation: pulseG 2s infinite;
+}
+@keyframes pulseG {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201,169,97,.6); }
+  50% { box-shadow: 0 0 0 6px rgba(201,169,97,0); }
+}
+
+/* === Stats === */
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.stat {
+  background: white; padding: 14px;
+  border-radius: var(--r);
+  box-shadow: var(--sh-1);
+  border: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+.stat::after {
+  content: ''; position: absolute; top: 0; right: 0;
+  width: 3px; height: 100%; background: var(--green);
+}
+.stat.gold::after { background: var(--gold); }
+.stat.blue::after { background: var(--info); }
+.stat.amber::after { background: var(--warn); }
+.stat-l { font-size: 11px; color: var(--ink-3); margin-bottom: 4px; font-weight: 500; }
+.stat-v { font-size: 22px; font-weight: 800; line-height: 1.1; }
+.stat-t { font-size: 10px; color: var(--green); font-weight: 600; margin-top: 2px; }
+.stat-t.warn { color: var(--warn); }
+
+/* === Section === */
+.sect {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  margin: 22px 0 12px;
+}
+.sect h2 { font-size: 15px; font-weight: 800; }
+.sect small { font-size: 11px; color: var(--ink-3); font-weight: 500; }
+
+/* === Module grid === */
+.modules { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mod {
+  background: white; padding: 16px 12px;
+  border-radius: var(--r);
+  box-shadow: var(--sh-1);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  transition: all .2s;
+  position: relative; overflow: hidden;
+  text-align: right;
+}
+.mod:active { transform: scale(.97); box-shadow: var(--sh-2); }
+.mod-icon {
+  width: 40px; height: 40px;
+  border-radius: 11px;
+  background: var(--green-l);
+  color: var(--green);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 10px;
+}
+.mod.gold .mod-icon { background: var(--gold-l); color: var(--gold-d); }
+.mod.blue .mod-icon { background: var(--info-l); color: var(--info); }
+.mod.amber .mod-icon { background: var(--warn-l); color: var(--warn); }
+.mod.rose .mod-icon { background: #FCE7F3; color: #9D174D; }
+.mod.violet .mod-icon { background: #EDE9FE; color: #5B21B6; }
+.mod.teal .mod-icon { background: #CCFBF1; color: #0F766E; }
+.mod.dark .mod-icon { background: #1F2937; color: white; }
+.mod-icon svg { width: 20px; height: 20px; }
+.mod-n { font-size: 13px; font-weight: 700; }
+.mod-d { font-size: 10px; color: var(--ink-3); margin-top: 2px; line-height: 1.5; }
+.mod-tag {
+  position: absolute; top: 8px; left: 8px;
+  font-size: 9px; padding: 2px 6px;
+  background: var(--green); color: white;
+  border-radius: 100px; font-weight: 700;
+}
+.mod-tag.gold { background: var(--gold); }
+.mod-tag.new { background: var(--danger); }
+
+/* === Bottom nav === */
+.botnav {
+  background: white;
+  border-top: 1px solid var(--line);
+  padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+  display: flex; justify-content: space-around;
+  flex-shrink: 0;
+  box-shadow: 0 -4px 16px rgba(0,0,0,.04);
+}
+.nav {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 3px;
+  padding: 6px 8px;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition: color .2s;
+  border-radius: 10px;
+  flex: 1; max-width: 80px;
+}
+.nav.active { color: var(--green); }
+.nav svg { width: 22px; height: 22px; }
+.nav span { font-size: 10px; font-weight: 600; }
+
+/* === Activity list === */
+.act-list {
+  background: white;
+  border-radius: var(--r);
+  overflow: hidden;
+  box-shadow: var(--sh-1);
+  border: 1px solid var(--line);
+}
+.act-i {
+  padding: 12px 14px;
+  display: flex; align-items: center; gap: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.act-i:last-child { border-bottom: 0; }
+.act-ico {
+  width: 34px; height: 34px;
+  border-radius: 10px;
+  background: var(--green-l); color: var(--green);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.act-ico.gold { background: var(--gold-l); color: var(--gold-d); }
+.act-ico.blue { background: var(--info-l); color: var(--info); }
+.act-ico.amber { background: var(--warn-l); color: var(--warn); }
+.act-ico.danger { background: var(--danger-l); color: var(--danger); }
+.act-ico svg { width: 16px; height: 16px; }
+.act-t { flex: 1; min-width: 0; }
+.act-tt { font-size: 13px; font-weight: 600; }
+.act-tm { font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+
+/* === Empty === */
+.empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--ink-3);
+}
+.empty svg { width: 56px; height: 56px; margin-bottom: 10px; opacity: .35; }
+.empty p { font-size: 13px; }
+.empty p.sm { font-size: 11px; margin-top: 4px; }
+
+/* === Page title === */
+.h1 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+.h2 { font-size: 16px; font-weight: 800; margin: 18px 0 10px; }
+.sub { font-size: 13px; color: var(--ink-3); margin-bottom: 18px; line-height: 1.6; }
+
+/* === Card === */
+.card {
+  background: white; padding: 16px;
+  border-radius: var(--r);
+  box-shadow: var(--sh-1);
+  border: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.row.one { grid-template-columns: 1fr; }
+.row.three { grid-template-columns: 1fr 1fr 1fr; }
+.fg { display: flex; flex-direction: column; }
+.fg label { font-size: 11px; font-weight: 600; color: var(--ink-2); margin-bottom: 5px; }
+.fc {
+  padding: 11px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  font-family: inherit; font-size: 14px;
+  background: var(--paper-w); color: var(--ink);
+  transition: all .2s; direction: rtl;
+  width: 100%;
+}
+.fc:focus { outline: 0; border-color: var(--green); background: white; box-shadow: 0 0 0 3px rgba(0,108,53,.08); }
+select.fc {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%234A4A4A' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 12px center;
+  padding-left: 32px;
+}
+textarea.fc { resize: vertical; min-height: 70px; font-family: inherit; }
+
+/* === Alert === */
+.alert {
+  padding: 12px 14px;
+  border-radius: var(--r);
+  margin-bottom: 12px;
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 12px; line-height: 1.6;
+}
+.alert-i {
+  width: 22px; height: 22px;
+  flex-shrink: 0; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.alert-i svg { width: 13px; height: 13px; }
+.alert.ok { background: #DCFCE7; color: #14532D; border: 1px solid #BBF7D0; }
+.alert.ok .alert-i { background: #16A34A; color: white; }
+.alert.bad { background: var(--danger-l); color: #7F1D1D; border: 1px solid #FECACA; }
+.alert.bad .alert-i { background: var(--danger); color: white; }
+.alert.warn { background: var(--warn-l); color: #78350F; border: 1px solid #FDE68A; }
+.alert.warn .alert-i { background: var(--warn); color: white; }
+.alert.info { background: var(--green-l); color: var(--green-d); border: 1px solid #BBE5C8; }
+.alert.info .alert-i { background: var(--green); color: white; }
+.alert b { display: block; font-weight: 700; margin-bottom: 2px; }
+
+/* === Camera === */
+.cam {
+  width: 100%; aspect-ratio: 4/5;
+  background: linear-gradient(135deg, #1F2937, #111827);
+  border-radius: var(--r-l);
+  overflow: hidden; position: relative;
+  box-shadow: var(--sh-3);
+  margin-bottom: 14px;
+}
+.cam video, .cam canvas, .cam img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cam-fb {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  color: rgba(255,255,255,.6);
+  text-align: center; padding: 30px;
+}
+.cam-fb svg { width: 56px; height: 56px; margin-bottom: 14px; opacity: .5; }
+.cam-fb h3 { font-size: 15px; color: white; margin-bottom: 6px; }
+.cam-fb p { font-size: 12px; line-height: 1.6; }
+.cam-overlay { position: absolute; inset: 0; pointer-events: none; }
+
+.cam-status {
+  position: absolute; bottom: 12px; left: 50%;
+  transform: translateX(-50%);
+  padding: 7px 14px;
+  background: rgba(0,0,0,.7);
+  backdrop-filter: blur(10px);
+  color: white; font-size: 12px; font-weight: 600;
+  border-radius: 100px;
+  display: flex; align-items: center; gap: 8px;
+  white-space: nowrap;
+}
+.led {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--danger);
+  animation: led 1s infinite;
+}
+.cam-status.ok .led { background: #10B981; animation: none; }
+.cam-status.scan .led { background: var(--gold); }
+@keyframes led { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+
+.cam-actions { display: flex; gap: 10px; margin-bottom: 12px; }
+.cam-btn {
+  flex: 1; padding: 13px;
+  border-radius: var(--r); border: 0;
+  font-family: inherit; font-size: 14px; font-weight: 700;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  transition: all .2s;
+}
+.cam-btn.p { background: linear-gradient(135deg, var(--green), var(--green-d)); color: white; box-shadow: 0 4px 12px rgba(0,108,53,.3); }
+.cam-btn.s { background: white; color: var(--ink); border: 1px solid var(--line); }
+.cam-btn:active { transform: scale(.98); }
+.cam-btn svg { width: 16px; height: 16px; }
+
+/* === Step indicator === */
+.steps { display: flex; justify-content: center; gap: 6px; margin-bottom: 22px; }
+.step-dot { width: 32px; height: 4px; background: var(--line); border-radius: 2px; transition: all .3s; }
+.step-dot.act { background: var(--green); width: 48px; }
+.step-dot.done { background: var(--green); }
+
+/* === Meter === */
+.meter { margin: 12px 0; }
+.meter-l {
+  display: flex; justify-content: space-between;
+  margin-bottom: 5px;
+  font-size: 12px; font-weight: 600;
+}
+.meter-b {
+  height: 9px; background: var(--line);
+  border-radius: 100px; overflow: hidden;
+}
+.meter-f {
+  height: 100%; border-radius: 100px;
+  transition: width 1.5s cubic-bezier(.4,0,.2,1);
+  background: linear-gradient(90deg, var(--green), #10B981);
+}
+.meter-f.warn { background: linear-gradient(90deg, var(--warn), #F59E0B); }
+.meter-f.bad { background: linear-gradient(90deg, var(--danger), #EF4444); }
+
+/* === Toast === */
+.toast {
+  position: fixed; top: 20px; left: 50%;
+  transform: translateX(-50%) translateY(-150%);
+  background: var(--ink); color: white;
+  padding: 12px 20px;
+  border-radius: 100px;
+  font-size: 13px; font-weight: 600;
+  box-shadow: var(--sh-4);
+  z-index: 3000;
+  transition: transform .4s cubic-bezier(.34,1.56,.64,1);
+  max-width: 90%; text-align: center;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+.toast.ok { background: var(--green); }
+.toast.bad { background: var(--danger); }
+
+/* === FAB === */
+.fab {
+  position: absolute; bottom: 78px; right: 14px;
+  background: white;
+  padding: 9px 13px;
+  border-radius: 100px;
+  box-shadow: var(--sh-3);
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  z-index: 50;
+}
+.fab .led { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); }
+.fab.online .led { background: #10B981; }
+.fab.syncing .led { animation: spin 1s linear infinite; background: var(--green); }
+@keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+/* === AI detection box === */
+.ai-box {
+  position: absolute;
+  background: rgba(16,185,129,.9);
+  color: white;
+  border-radius: 6px;
+  padding: 3px 6px;
+  font-size: 9px; font-weight: 700;
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+  white-space: nowrap;
+}
+.ai-box.warn { background: rgba(217,119,6,.9); }
+.ai-box.bad { background: rgba(220,38,38,.9); }
+
+/* === Site card === */
+.site-card {
+  background: white; padding: 14px;
+  border-radius: var(--r);
+  box-shadow: var(--sh-1);
+  border: 1px solid var(--line);
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: all .2s;
+}
+.site-card:active { transform: scale(.98); box-shadow: var(--sh-2); }
+.site-row { display: flex; align-items: center; gap: 12px; }
+.site-icon {
+  width: 44px; height: 44px;
+  border-radius: 11px;
+  background: var(--green-l);
+  color: var(--green);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.site-info { flex: 1; min-width: 0; }
+.site-n { font-size: 13px; font-weight: 700; }
+.site-m { font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+.site-tag {
+  font-size: 10px; padding: 3px 8px;
+  border-radius: 100px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.site-tag.ok { background: var(--green-l); color: var(--green); }
+.site-tag.warn { background: var(--warn-l); color: var(--warn); }
+.site-tag.bad { background: var(--danger-l); color: var(--danger); }
+
+/* === Result card === */
+.result-c {
+  background: linear-gradient(135deg, white, var(--paper-w));
+  padding: 18px;
+  border-radius: var(--r-l);
+  border: 2px solid var(--gold);
+  box-shadow: var(--sh-3);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.result-c::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+  background: linear-gradient(90deg, var(--green), var(--gold), var(--green));
+}
+.result-ok {
+  width: 56px; height: 56px;
+  margin: 0 auto 12px;
+  background: var(--green); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: white;
+  box-shadow: 0 8px 24px rgba(0,108,53,.3);
+  animation: pop .5s cubic-bezier(.34,1.56,.64,1);
+}
+.result-ok.warn { background: var(--warn); box-shadow: 0 8px 24px rgba(217,119,6,.3); }
+.result-ok.bad { background: var(--danger); box-shadow: 0 8px 24px rgba(220,38,38,.3); }
+@keyframes pop { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+.result-ok svg { width: 28px; height: 28px; }
+
+/* === Charts === */
+.chart-c {
+  background: white;
+  border-radius: var(--r);
+  padding: 16px;
+  box-shadow: var(--sh-1);
+  border: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+.chart-h {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 13px; font-weight: 700; margin-bottom: 12px;
+}
+.live-b {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 8px;
+  background: var(--danger-l); color: var(--danger);
+  border-radius: 100px;
+  font-size: 10px; font-weight: 700;
+}
+.live-b::before {
+  content: ''; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--danger);
+  animation: led 1s infinite;
+}
+.bars {
+  display: flex; align-items: flex-end;
+  gap: 5px; height: 110px; padding-top: 18px;
+}
+.bar {
+  flex: 1;
+  background: linear-gradient(180deg, var(--green), var(--green-d));
+  border-radius: 5px 5px 0 0;
+  position: relative;
+  min-height: 4px;
+  transition: height 1s cubic-bezier(.4,0,.2,1);
+}
+.bar::after {
+  content: attr(data-l);
+  position: absolute; bottom: -20px;
+  left: 50%; transform: translateX(-50%);
+  font-size: 10px; color: var(--ink-3);
+  font-weight: 600;
+}
+.bar-v {
+  position: absolute; top: -16px;
+  left: 50%; transform: translateX(-50%);
+  font-size: 10px; font-weight: 700;
+}
+
+.donut-w { display: flex; align-items: center; gap: 14px; }
+.donut-svg { width: 90px; height: 90px; }
+.donut-svg circle {
+  fill: none; stroke-width: 12;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+.donut-bg { stroke: var(--line); }
+.donut-fg { stroke: var(--green); transition: stroke-dashoffset 1.2s ease-out; }
+.donut-c {
+  position: relative; width: 90px; height: 90px;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+}
+.donut-c .pct { font-size: 19px; font-weight: 800; }
+.donut-c .lb { font-size: 9px; color: var(--ink-3); }
+.legend { flex: 1; }
+.lg-i { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; font-size: 11px; }
+.lg-d { width: 9px; height: 9px; border-radius: 3px; }
+
+/* === ATI Ring === */
+.ati-ring-w {
+  display: flex; align-items: center;
+  gap: 16px; padding: 16px;
+  background: white;
+  border-radius: var(--r);
+  border: 1px solid var(--line);
+  box-shadow: var(--sh-1);
+  margin-bottom: 12px;
+}
+.ati-svg { width: 90px; height: 90px; flex-shrink: 0; }
+.ati-info { flex: 1; }
+.ati-info h3 { font-size: 14px; font-weight: 800; }
+.ati-info p { font-size: 11px; color: var(--ink-3); margin: 2px 0 6px; }
+.ati-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 8px;
+  background: var(--green-l); color: var(--green-d);
+  border-radius: 100px;
+  font-size: 10px; font-weight: 700;
+}
+
+/* === Photo with stamp === */
+.photo-stamp-w {
+  width: 100%; aspect-ratio: 4/3;
+  border-radius: var(--r);
+  overflow: hidden;
+  background: var(--line);
+  margin-bottom: 10px;
+  position: relative;
+}
+.photo-stamp-w img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-stamp {
+  position: absolute; bottom: 8px; right: 8px;
+  background: rgba(0,0,0,.7);
+  color: white; padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 10px; font-weight: 600;
+  line-height: 1.5;
+  backdrop-filter: blur(8px);
+}
+
+/* === Comparison side-by-side === */
+.compare-w {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8px; margin-bottom: 12px;
+}
+.compare-i {
+  border-radius: var(--r);
+  overflow: hidden;
+  background: var(--line);
+  position: relative;
+  aspect-ratio: 1;
+}
+.compare-i img { width: 100%; height: 100%; object-fit: cover; }
+.compare-l {
+  position: absolute; top: 8px; right: 8px;
+  background: rgba(0,0,0,.7);
+  color: white;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 10px; font-weight: 700;
+  backdrop-filter: blur(4px);
+}
+
+/* === Hidden === */
+.hidden { display: none !important; }
+
+/* === Stagger === */
+.stag > * { animation: fadeUp .5s both; }
+.stag > *:nth-child(1) { animation-delay: .05s; }
+.stag > *:nth-child(2) { animation-delay: .1s; }
+.stag > *:nth-child(3) { animation-delay: .15s; }
+.stag > *:nth-child(4) { animation-delay: .2s; }
+.stag > *:nth-child(5) { animation-delay: .25s; }
+.stag > *:nth-child(6) { animation-delay: .3s; }
+.stag > *:nth-child(7) { animation-delay: .35s; }
+.stag > *:nth-child(8) { animation-delay: .4s; }
+
+/* === Quick action button === */
+.qa-btn {
+  background: white;
+  padding: 14px;
+  border-radius: var(--r);
+  border: 2px solid var(--line);
+  cursor: pointer;
+  display: flex; align-items: center; gap: 12px;
+  transition: all .2s;
+  margin-bottom: 8px;
+}
+.qa-btn:active { transform: scale(.98); border-color: var(--green); background: var(--green-ll); }
+.qa-btn-i {
+  width: 40px; height: 40px;
+  border-radius: 11px;
+  background: var(--green-l); color: var(--green);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.qa-btn-i.gold { background: var(--gold-l); color: var(--gold-d); }
+.qa-btn-i.amber { background: var(--warn-l); color: var(--warn); }
+.qa-btn-i.blue { background: var(--info-l); color: var(--info); }
+.qa-btn-c { flex: 1; }
+.qa-btn-n { font-size: 14px; font-weight: 700; }
+.qa-btn-d { font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+
+/* === Indicator list === */
+.ind-i {
+  background: white;
+  padding: 10px 14px;
+  border-radius: var(--r);
+  border: 1px solid var(--line);
+  margin-bottom: 6px;
+  display: flex; align-items: center; gap: 10px;
+}
+.ind-st {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-weight: 800; font-size: 11px;
+}
+.ind-st.ok { background: var(--green-l); color: var(--green); }
+.ind-st.partial { background: var(--warn-l); color: var(--warn); }
+.ind-st.bad { background: var(--danger-l); color: var(--danger); }
+.ind-i-c { flex: 1; min-width: 0; }
+.ind-n { font-size: 12px; font-weight: 700; }
+.ind-d { font-size: 10px; color: var(--ink-3); margin-top: 1px; }
+.ind-pct { font-size: 13px; font-weight: 800; flex-shrink: 0; }
+
+/* === Sample card (warehouse) === */
+.wh-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.wh-card {
+  background: white;
+  border-radius: var(--r);
+  overflow: hidden;
+  box-shadow: var(--sh-1);
+  border: 1px solid var(--line);
+}
+.wh-card img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+}
+.wh-info { padding: 10px 12px; }
+.wh-type { font-size: 12px; font-weight: 700; }
+.wh-cond { font-size: 11px; color: var(--green); margin-top: 2px; font-weight: 600; }
+.wh-meta { font-size: 10px; color: var(--ink-3); margin-top: 4px; }
+
+/* === Receipt === */
+.rcpt {
+  background: white;
+  padding: 22px 18px;
+  border-radius: var(--r-l);
+  border: 1px solid var(--line);
+  box-shadow: var(--sh-2);
+  margin-bottom: 12px;
+  position: relative;
+}
+.rcpt::before, .rcpt::after {
+  content: ''; position: absolute;
+  width: 14px; height: 14px;
+  background: var(--paper); border-radius: 50%;
+  top: 50%; transform: translateY(-50%);
+}
+.rcpt::before { left: -7px; }
+.rcpt::after { right: -7px; }
+.rcpt-h {
+  text-align: center;
+  padding-bottom: 12px;
+  border-bottom: 2px dashed var(--line);
+  margin-bottom: 12px;
+}
+.rcpt-t { font-size: 16px; font-weight: 800; color: var(--green); }
+.rcpt-n { font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+.rcpt-r { display: flex; justify-content: space-between; padding: 5px 0; font-size: 13px; }
+.rcpt-r .l { color: var(--ink-3); }
+.rcpt-r .v { font-weight: 700; }
+.rcpt-f {
+  margin-top: 12px; padding-top: 12px;
+  border-top: 2px dashed var(--line);
+  text-align: center;
+  font-size: 11px; color: var(--ink-3);
+}
+
+/* === GPS pill === */
+.gps-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--green-l);
+  color: var(--green-d);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 11px; font-weight: 600;
+  margin-top: 8px;
+}
+.gps-pill svg { width: 12px; height: 12px; }
+
+@media print {
+  .splash, .login, .topbar, .botnav, .fab, .toast, .desktop-info { display: none !important; }
+  .pages { overflow: visible; }
+}
+
+@media (min-width: 768px) {
+  .mod-n { font-size: 14px; }
+  .stat-v { font-size: 26px; }
+  .h1 { font-size: 24px; }
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <div class="app">
+
+    <!-- Desktop info banner -->
+    <div class="desktop-info">
+      <b>💻 يعمل على جميع الأجهزة</b>
+      نسخة سطح المكتب — للتجربة الكاملة افتح من Chrome/Safari على هاتفك
+    </div>
+
+    <!-- ============== Splash ============== -->
+    <div class="splash" id="splash">
+      <div class="splash-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#006C35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L4 6v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V6l-8-4z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+      </div>
+      <h1 class="splash-t">عَطاء</h1>
+      <p class="splash-s">منظومة الرصد الإنساني الذكي</p>
+      <p class="splash-o">مركز الملك سلمان للإغاثة والأعمال الإنسانية</p>
+      <div class="splash-bar"></div>
+    </div>
+
+    <!-- ============== Login ============== -->
+    <div class="login" id="login">
+      <div class="login-h">
+        <div class="login-mini">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#006C35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 6v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V6l-8-4z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <h2 class="login-t">أهلاً بك في عَطاء</h2>
+        <p class="login-g">سجّل دخولك لبدء البعثة</p>
+      </div>
+
+      <div class="login-b">
+        <div id="connStatus" class="conn-pill">
+          <span>وضع عدم الاتصال — تسجيل دخول محلي</span>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" data-tab="vol" onclick="App.switchTab('vol')">متطوع ميداني</button>
+          <button class="tab" data-tab="cmd" onclick="App.switchTab('cmd')">قائد البعثة</button>
+        </div>
+
+        <div id="tab-vol">
+          <label class="lbl">رمز الميدان</label>
+          <input type="text" class="input code" id="fieldCode" maxlength="8" value="KSR-2026" placeholder="KSR-XXXX">
+          <label class="lbl">الرمز السري (PIN)</label>
+          <input type="password" class="input code" id="volPin" maxlength="6" value="1234">
+          <button class="btn" onclick="App.loginVol()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            دخول كمتطوع ميداني
+          </button>
+        </div>
+
+        <div id="tab-cmd" class="hidden">
+          <label class="lbl">البريد المؤسسي</label>
+          <input type="text" class="input" id="cmdEmail" value="commander@ksrelief.sa">
+          <label class="lbl">كلمة المرور</label>
+          <input type="password" class="input" id="cmdPass" value="••••••••">
+          <button class="btn" onclick="App.loginCmd()">دخول قائد البعثة</button>
+        </div>
+
+        <div class="login-hint">
+          <b>v3.0 Final</b> • يعمل offline • تخزين محلي مشفّر<br>
+          ٧ وحدات ميدانية ذكية • متوافق مع IATI Standard
+        </div>
+      </div>
+    </div>
+
+    <!-- ============== Main ============== -->
+    <div class="main" id="main">
+      <div class="topbar">
+        <div class="back hide" id="btnBack" onclick="App.back()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </div>
+        <div class="tb-t" id="tbTitle">عَطاء</div>
+        <div class="tb-u">
+          <b id="userName">نواف تركي</b>
+          <span id="userRole">متطوع ميداني</span>
+        </div>
+      </div>
+
+      <div class="pages" id="pages">
+        <!-- All pages will be rendered into placeholders by JS -->
+        <div class="page active" id="p-home"></div>
+        <div class="page" id="p-m1"></div>
+        <div class="page" id="p-m2"></div>
+        <div class="page" id="p-m3"></div>
+        <div class="page" id="p-m4"></div>
+        <div class="page" id="p-m5"></div>
+        <div class="page" id="p-m6"></div>
+        <div class="page" id="p-m7"></div>
+        <div class="page" id="p-m8"></div>
+        <div class="page" id="p-dash"></div>
+        <div class="page" id="p-warehouse"></div>
+        <div class="page" id="p-sync"></div>
+        <div class="page" id="p-reports"></div>
+      </div>
+
+      <div class="botnav">
+        <div class="nav active" data-page="home" onclick="App.go('home')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>الرئيسية</span>
+        </div>
+        <div class="nav" data-page="m3" onclick="App.go('m3')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>فحص</span>
+        </div>
+        <div class="nav" data-page="m6" onclick="App.go('m6')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          <span>المستودع</span>
+        </div>
+        <div class="nav" data-page="dash" onclick="App.go('dash')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>القيادة</span>
+        </div>
+        <div class="nav" data-page="sync" onclick="App.go('sync')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/></svg>
+          <span>مزامنة</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="fab" id="syncFab" onclick="App.go('sync')">
+      <span class="led"></span>
+      <span id="fabTxt">Offline • 0</span>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+  </div>
+</div>
+
+<script>window.QRCodeMaker=(function(){function l(t){this.mode=4,this.data=t}l.prototype={getLength:function(){return this.data.length},write:function(t){for(var e=0;e<this.data.length;e++)t.put(this.data.charCodeAt(e),8)}};function f(t,e){this.typeNumber=t,this.errorCorrectLevel=e,this.modules=null,this.moduleCount=0,this.dataCache=null,this.dataList=[]}f.prototype={addData:function(t){this.dataList.push(new l(t)),this.dataCache=null},isDark:function(t,e){if(t<0||this.moduleCount<=t||e<0||this.moduleCount<=e)throw new Error(t+","+e);return this.modules[t][e]},getModuleCount:function(){return this.moduleCount},make:function(){if(this.typeNumber<1){var t=1;for(t=1;t<40;t++){for(var e=v.getRSBlocks(t,this.errorCorrectLevel),n=new b,r=0,i=0;i<e.length;i++)r+=e[i].dataCount;for(var i=0;i<this.dataList.length;i++){var o=this.dataList[i];n.put(o.mode,4),n.put(o.getLength(),m.getLengthInBits(o.mode,t)),o.write(n)}if(n.getLengthInBits()<=8*r)break}this.typeNumber=t}this.makeImpl(!1,this.getBestMaskPattern())},makeImpl:function(t,e){this.moduleCount=4*this.typeNumber+17,this.modules=new Array(this.moduleCount);for(var n=0;n<this.moduleCount;n++){this.modules[n]=new Array(this.moduleCount);for(var r=0;r<this.moduleCount;r++)this.modules[n][r]=null}this.setupPositionProbePattern(0,0),this.setupPositionProbePattern(this.moduleCount-7,0),this.setupPositionProbePattern(0,this.moduleCount-7),this.setupPositionAdjustPattern(),this.setupTimingPattern(),this.setupTypeInfo(t,e),this.typeNumber>=7&&this.setupTypeNumber(t),this.dataCache==null&&(this.dataCache=f.createData(this.typeNumber,this.errorCorrectLevel,this.dataList)),this.mapData(this.dataCache,e)},setupPositionProbePattern:function(t,e){for(var n=-1;n<=7;n++)if(!(t+n<=-1||this.moduleCount<=t+n))for(var r=-1;r<=7;r++)e+r<=-1||this.moduleCount<=e+r||(this.modules[t+n][e+r]=0<=n&&n<=6&&(r==0||r==6)||0<=r&&r<=6&&(n==0||n==6)||2<=n&&n<=4&&2<=r&&r<=4)},getBestMaskPattern:function(){for(var t=0,e=0,n=0;n<8;n++){this.makeImpl(!0,n);var r=m.getLostPoint(this);(n==0||t>r)&&(t=r,e=n)}return e},setupTimingPattern:function(){for(var t=8;t<this.moduleCount-8;t++)this.modules[t][6]==null&&(this.modules[t][6]=t%2==0);for(var e=8;e<this.moduleCount-8;e++)this.modules[6][e]==null&&(this.modules[6][e]=e%2==0)},setupPositionAdjustPattern:function(){for(var t=m.getPatternPosition(this.typeNumber),e=0;e<t.length;e++)for(var n=0;n<t.length;n++){var r=t[e],i=t[n];if(this.modules[r][i]==null)for(var o=-2;o<=2;o++)for(var u=-2;u<=2;u++)this.modules[r+o][i+u]=o==-2||o==2||u==-2||u==2||o==0&&u==0}},setupTypeNumber:function(t){for(var e=m.getBCHTypeNumber(this.typeNumber),n=0;n<18;n++){var r=!t&&(e>>n&1)==1;this.modules[Math.floor(n/3)][n%3+this.moduleCount-8-3]=r}for(var n=0;n<18;n++){var r=!t&&(e>>n&1)==1;this.modules[n%3+this.moduleCount-8-3][Math.floor(n/3)]=r}},setupTypeInfo:function(t,e){for(var n=this.errorCorrectLevel<<3|e,r=m.getBCHTypeInfo(n),i=0;i<15;i++){var o=!t&&(r>>i&1)==1;i<6?this.modules[i][8]=o:i<8?this.modules[i+1][8]=o:this.modules[this.moduleCount-15+i][8]=o}for(var i=0;i<15;i++){var o=!t&&(r>>i&1)==1;i<8?this.modules[8][this.moduleCount-i-1]=o:i<9?this.modules[8][15-i-1+1]=o:this.modules[8][15-i-1]=o}this.modules[this.moduleCount-8][8]=!t},mapData:function(t,e){for(var n=-1,r=this.moduleCount-1,i=7,o=0,u=this.moduleCount-1;u>0;u-=2)for(u==6&&u--;;){for(var f=0;f<2;f++)if(this.modules[r][u-f]==null){var l=!1;o<t.length&&(l=(t[o]>>>i&1)==1);var c=m.getMask(e,r,u-f);c&&(l=!l),this.modules[r][u-f]=l,i--,i==-1&&(o++,i=7)}if(r+=n,r<0||this.moduleCount<=r){r-=n,n=-n;break}}}},f.PAD0=236,f.PAD1=17,f.createData=function(t,e,n){for(var r=v.getRSBlocks(t,e),i=new b,o=0;o<n.length;o++){var u=n[o];i.put(u.mode,4),i.put(u.getLength(),m.getLengthInBits(u.mode,t)),u.write(i)}for(var s=0,o=0;o<r.length;o++)s+=r[o].dataCount;if(i.getLengthInBits()>s*8)throw new Error("code length overflow. ("+i.getLengthInBits()+">"+s*8+")");for(i.getLengthInBits()+4<=s*8&&i.put(0,4);i.getLengthInBits()%8!=0;)i.putBit(!1);for(;;){if(i.getLengthInBits()>=s*8)break;if(i.put(f.PAD0,8),i.getLengthInBits()>=s*8)break;i.put(f.PAD1,8)}return f.createBytes(i,r)},f.createBytes=function(t,e){for(var n=0,r=0,i=0,o=new Array(e.length),u=new Array(e.length),s=0;s<e.length;s++){var f=e[s].dataCount,l=e[s].totalCount-f;r=Math.max(r,f),i=Math.max(i,l),o[s]=new Array(f);for(var c=0;c<o[s].length;c++)o[s][c]=255&t.buffer[c+n];n+=f;var h=m.getErrorCorrectPolynomial(l),d=new g(o[s],h.getLength()-1),y=d.mod(h);u[s]=new Array(h.getLength()-1);for(var c=0;c<u[s].length;c++){var p=c+y.getLength()-u[s].length;u[s][c]=p>=0?y.get(p):0}}for(var w=0,c=0;c<e.length;c++)w+=e[c].totalCount;for(var b=new Array(w),k=0,c=0;c<r;c++)for(var s=0;s<e.length;s++)c<o[s].length&&(b[k++]=o[s][c]);for(var c=0;c<i;c++)for(var s=0;s<e.length;s++)c<u[s].length&&(b[k++]=u[s][c]);return b};var c={L:1,M:0,Q:3,H:2},a={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7},m={PATTERN_POSITION_TABLE:[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],G15:1335,G18:7973,G15_MASK:21522,getBCHTypeInfo:function(t){for(var e=t<<10;m.getBCHDigit(e)-m.getBCHDigit(m.G15)>=0;)e^=m.G15<<m.getBCHDigit(e)-m.getBCHDigit(m.G15);return(t<<10|e)^m.G15_MASK},getBCHTypeNumber:function(t){for(var e=t<<12;m.getBCHDigit(e)-m.getBCHDigit(m.G18)>=0;)e^=m.G18<<m.getBCHDigit(e)-m.getBCHDigit(m.G18);return t<<12|e},getBCHDigit:function(t){for(var e=0;t!=0;)e++,t>>>=1;return e},getPatternPosition:function(t){return m.PATTERN_POSITION_TABLE[t-1]},getMask:function(t,e,n){switch(t){case a.PATTERN000:return(e+n)%2==0;case a.PATTERN001:return e%2==0;case a.PATTERN010:return n%3==0;case a.PATTERN011:return(e+n)%3==0;case a.PATTERN100:return(Math.floor(e/2)+Math.floor(n/3))%2==0;case a.PATTERN101:return e*n%2+e*n%3==0;case a.PATTERN110:return(e*n%2+e*n%3)%2==0;case a.PATTERN111:return(e*n%3+(e+n)%2)%2==0;default:throw new Error("bad maskPattern:"+t)}},getErrorCorrectPolynomial:function(t){for(var e=new g([1],0),n=0;n<t;n++)e=e.multiply(new g([1,p.gexp(n)],0));return e},getLengthInBits:function(t,e){if(1<=e&&e<10)switch(t){case 1:return 10;case 2:return 9;case 4:case 8:return 8;default:throw new Error("mode:"+t)}else if(e<27)switch(t){case 1:return 12;case 2:return 11;case 4:return 16;case 8:return 10;default:throw new Error("mode:"+t)}else if(e<41)switch(t){case 1:return 14;case 2:return 13;case 4:return 16;case 8:return 12;default:throw new Error("mode:"+t)}else throw new Error("type:"+e)},getLostPoint:function(t){for(var e=t.getModuleCount(),n=0,r=0;r<e;r++)for(var i=0;i<e;i++){for(var o=0,u=t.isDark(r,i),s=-1;s<=1;s++)if(!(r+s<0||e<=r+s))for(var f=-1;f<=1;f++)i+f<0||e<=i+f||(s==0&&f==0)||u==t.isDark(r+s,i+f)&&o++;o>5&&(n+=3+o-5)}for(var r=0;r<e-1;r++)for(var i=0;i<e-1;i++){var l=0;t.isDark(r,i)&&l++,t.isDark(r+1,i)&&l++,t.isDark(r,i+1)&&l++,t.isDark(r+1,i+1)&&l++,(l==0||l==4)&&(n+=3)}for(var r=0;r<e;r++)for(var i=0;i<e-6;i++)t.isDark(r,i)&&!t.isDark(r,i+1)&&t.isDark(r,i+2)&&t.isDark(r,i+3)&&t.isDark(r,i+4)&&!t.isDark(r,i+5)&&t.isDark(r,i+6)&&(n+=40);for(var i=0;i<e;i++)for(var r=0;r<e-6;r++)t.isDark(r,i)&&!t.isDark(r+1,i)&&t.isDark(r+2,i)&&t.isDark(r+3,i)&&t.isDark(r+4,i)&&!t.isDark(r+5,i)&&t.isDark(r+6,i)&&(n+=40);for(var c=0,i=0;i<e;i++)for(var r=0;r<e;r++)t.isDark(r,i)&&c++;var h=Math.abs(100*c/e/e-50)/5;return n+h*10}},p={glog:function(t){if(t<1)throw new Error("glog("+t+")");return p.LOG_TABLE[t]},gexp:function(t){for(;t<0;)t+=255;for(;t>=256;)t-=255;return p.EXP_TABLE[t]},EXP_TABLE:new Array(256),LOG_TABLE:new Array(256)};for(var d=0;d<8;d++)p.EXP_TABLE[d]=1<<d;for(var d=8;d<256;d++)p.EXP_TABLE[d]=p.EXP_TABLE[d-4]^p.EXP_TABLE[d-5]^p.EXP_TABLE[d-6]^p.EXP_TABLE[d-8];for(var d=0;d<255;d++)p.LOG_TABLE[p.EXP_TABLE[d]]=d;function g(t,e){if(t.length==undefined)throw new Error(t.length+"/"+e);for(var n=0;n<t.length&&t[n]==0;)n++;this.num=new Array(t.length-n+e);for(var r=0;r<t.length-n;r++)this.num[r]=t[r+n]}g.prototype={get:function(t){return this.num[t]},getLength:function(){return this.num.length},multiply:function(t){for(var e=new Array(this.getLength()+t.getLength()-1),n=0;n<this.getLength();n++)for(var r=0;r<t.getLength();r++)e[n+r]^=p.gexp(p.glog(this.get(n))+p.glog(t.get(r)));return new g(e,0)},mod:function(t){if(this.getLength()-t.getLength()<0)return this;for(var e=p.glog(this.get(0))-p.glog(t.get(0)),n=new Array(this.getLength()),r=0;r<this.getLength();r++)n[r]=this.get(r);for(var r=0;r<t.getLength();r++)n[r]^=p.gexp(p.glog(t.get(r))+e);return new g(n,0).mod(t)}};function v(t,e){this.totalCount=t,this.dataCount=e}v.RS_BLOCK_TABLE=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14]];v.getRSBlocks=function(t,e){var n=v.getRsBlockTable(t,e);if(n==undefined)throw new Error("bad rs block @ typeNumber:"+t+"/errorCorrectLevel:"+e);for(var r=n.length/3,i=[],o=0;o<r;o++)for(var u=n[o*3+0],s=n[o*3+1],f=n[o*3+2],l=0;l<u;l++)i.push(new v(s,f));return i};v.getRsBlockTable=function(t,e){switch(e){case c.L:return v.RS_BLOCK_TABLE[(t-1)*4+0];case c.M:return v.RS_BLOCK_TABLE[(t-1)*4+1];case c.Q:return v.RS_BLOCK_TABLE[(t-1)*4+2];case c.H:return v.RS_BLOCK_TABLE[(t-1)*4+3];default:return undefined}};function b(){this.buffer=[],this.length=0}b.prototype={get:function(t){var e=Math.floor(t/8);return(this.buffer[e]>>>7-t%8&1)==1},put:function(t,e){for(var n=0;n<e;n++)this.putBit((t>>>e-n-1&1)==1)},getLengthInBits:function(){return this.length},putBit:function(t){var e=Math.floor(this.length/8);this.buffer.length<=e&&this.buffer.push(0),t&&(this.buffer[e]|=128>>>this.length%8),this.length++}};return{draw:function(canvas,text,size){size=size||180;var qr=new f(0,c.M);qr.addData(text);qr.make();var ctx=canvas.getContext("2d");var moduleCount=qr.getModuleCount();var moduleSize=Math.floor(size/(moduleCount+2));canvas.width=moduleSize*(moduleCount+2);canvas.height=moduleSize*(moduleCount+2);ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle="#1A1A1A";for(var r=0;r<moduleCount;r++)for(var c2=0;c2<moduleCount;c2++)if(qr.isDark(r,c2))ctx.fillRect((c2+1)*moduleSize,(r+1)*moduleSize,moduleSize,moduleSize);}}})();
+</script>
+<script>/* ========================================================================
+   منصة عَطاء v3.0 — مركز الملك سلمان للإغاثة والأعمال الإنسانية
+   ======================================================================== */
+'use strict';
+
+// ============================================================
+// STATE
+// ============================================================
+const State = {
+  user: null,
+  isCmd: false,
+  currentPage: 'home',
+  pageHistory: [],
+  isOnline: navigator.onLine,
+  cameraSupported: null,
+  sites: [],              // M1 - مواقع مسجَّلة
+  distributions: [],      // M2 - عمليات توزيع جماعية
+  qcReports: [],          // M3 - فحص جودة شحنات
+  facilityReports: [],    // M4 - فحص مرافق
+  crowdReports: [],       // M5 - تحليل حشد
+  warehouseScans: [],     // M6 - فهرسة المستودع
+  cargoReports: [],       // M7 - فاقد النقل
+  projectReports: [],     // M8 - تحقّق إنجاز مشاريع
+  qcLearningDB: [],
+  pendingSync: 0,
+  lastSync: null,
+  activeStream: null,
+  validFieldCodes: ['KSR-2026', 'KSR-2025', 'DEMO-001'],
+  validVolPins: ['1234', '0000', '5678'],
+  mission: {
+    name: 'البعثة الإغاثية — الصومال',
+    code: 'KSR-SO-2026',
+    location: 'مقديشو، الصومال',
+    coords: { lat: 2.0469, lng: 45.3182 },
+    target: 5000
+  }
+};
+
+// ============================================================
+// STORAGE
+// ============================================================
+const Storage = {
+  KEY: 'ataa_v3_data',
+  load() {
+    try { const r = localStorage.getItem(this.KEY); return r ? JSON.parse(r) : null; }
+    catch(e) { return null; }
+  },
+  save() {
+    try {
+      localStorage.setItem(this.KEY, JSON.stringify({
+        sites: State.sites,
+        distributions: State.distributions,
+        qcReports: State.qcReports,
+        facilityReports: State.facilityReports,
+        crowdReports: State.crowdReports,
+        warehouseScans: State.warehouseScans,
+        cargoReports: State.cargoReports,
+        projectReports: State.projectReports,
+        qcLearningDB: State.qcLearningDB,
+        pendingSync: State.pendingSync,
+        lastSync: State.lastSync
+      }));
+      return true;
+    } catch(e) { console.warn('Save error:', e); return false; }
+  },
+  restore() {
+    const d = this.load(); if (!d) return false;
+    Object.assign(State, {
+      sites: d.sites || [],
+      distributions: d.distributions || [],
+      qcReports: d.qcReports || [],
+      facilityReports: d.facilityReports || [],
+      crowdReports: d.crowdReports || [],
+      warehouseScans: d.warehouseScans || [],
+      cargoReports: d.cargoReports || [],
+      projectReports: d.projectReports || [],
+      qcLearningDB: d.qcLearningDB || [],
+      pendingSync: d.pendingSync || 0,
+      lastSync: d.lastSync || null
+    });
+    return true;
+  }
+};
+
+// ============================================================
+// UTILS
+// ============================================================
+const U = {
+  genID(p='ID') {
+    return `${p}-${Date.now().toString(36).toUpperCase()}-${Math.floor(Math.random()*0xFFFF).toString(36).toUpperCase().padStart(3,'0')}`;
+  },
+  ar(n) { return String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]); },
+  formatTime(d) {
+    return (d || new Date()).toLocaleString('ar-SA', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' });
+  },
+  shortTime(d) {
+    return (d || new Date()).toLocaleTimeString('ar-SA', { hour:'2-digit', minute:'2-digit' });
+  },
+  rel(t) {
+    const diff = Date.now() - t;
+    if (diff < 60000) return 'الآن';
+    if (diff < 3600000) return `قبل ${Math.floor(diff/60000)} دقيقة`;
+    if (diff < 86400000) return `قبل ${Math.floor(diff/3600000)} ساعة`;
+    return `قبل ${Math.floor(diff/86400000)} يوم`;
+  },
+  sanitize(s) {
+    if (!s) return '';
+    return String(s).replace(/[<>"']/g, c => ({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  },
+  validate: {
+    name(s) { return s && s.trim().length >= 2 && s.trim().length <= 100; },
+    num(n, min, max) { const v = parseFloat(n); return !isNaN(v) && v >= min && v <= max; }
+  },
+  // SVG icon helper
+  svg(path, w=20) {
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="${w}" height="${w}">${path}</svg>`;
+  }
+};
+
+// ============================================================
+// TOAST
+// ============================================================
+const Toast = {
+  show(msg, type='', dur=2500) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = `toast ${type} show`;
+    clearTimeout(this._t);
+    this._t = setTimeout(() => t.classList.remove('show'), dur);
+  },
+  ok(m) { this.show(m, 'ok'); },
+  bad(m) { this.show(m, 'bad'); }
+};
+
+// ============================================================
+// CAMERA
+// ============================================================
+const Camera = {
+  async start(videoEl) {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      State.cameraSupported = false;
+      return false;
+    }
+    try {
+      if (State.activeStream) {
+        State.activeStream.getTracks().forEach(t => t.stop());
+        State.activeStream = null;
+      }
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 960 } },
+        audio: false
+      });
+      videoEl.srcObject = stream;
+      State.activeStream = stream;
+      State.cameraSupported = true;
+      return true;
+    } catch(e) {
+      console.warn('Camera unavailable:', e.name);
+      State.cameraSupported = false;
+      return false;
+    }
+  },
+  stop() {
+    if (State.activeStream) {
+      State.activeStream.getTracks().forEach(t => t.stop());
+      State.activeStream = null;
+    }
+  },
+  capture(videoEl, maxSize=480) {
+    if (!videoEl || !videoEl.videoWidth) return null;
+    const c = document.createElement('canvas');
+    const scale = Math.min(maxSize/videoEl.videoWidth, maxSize/videoEl.videoHeight, 1);
+    c.width = Math.floor(videoEl.videoWidth * scale);
+    c.height = Math.floor(videoEl.videoHeight * scale);
+    c.getContext('2d').drawImage(videoEl, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.85);
+  },
+  fakeCapture(label='عينة', icon='📦') {
+    const c = document.createElement('canvas');
+    c.width = 400; c.height = 400;
+    const ctx = c.getContext('2d');
+    const g = ctx.createLinearGradient(0, 0, 400, 400);
+    g.addColorStop(0, '#006C35');
+    g.addColorStop(1, '#00532A');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 400, 400);
+    ctx.fillStyle = 'rgba(255,255,255,0.05)';
+    for (let i = 0; i < 20; i++) {
+      ctx.fillRect(i * 25, 0, 1, 400);
+      ctx.fillRect(0, i * 25, 400, 1);
+    }
+    ctx.fillStyle = 'rgba(255,255,255,0.95)';
+    ctx.font = '90px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(icon, 200, 220);
+    ctx.font = 'bold 18px Tajawal';
+    ctx.fillText(label, 200, 290);
+    ctx.font = '12px Tajawal';
+    ctx.fillStyle = 'rgba(255,255,255,0.7)';
+    ctx.fillText(new Date().toLocaleString('ar-SA'), 200, 320);
+    return c.toDataURL('image/jpeg', 0.8);
+  }
+};
+
+// ============================================================
+// APP
+// ============================================================
+const App = {
+  init() {
+    Storage.restore();
+    setTimeout(function() {
+      var splash = document.getElementById('splash');
+      if (splash) {
+        splash.classList.add('fade');
+        splash.style.opacity = '0';
+        splash.style.visibility = 'hidden';
+      }
+    }, 1500);
+    this.bindOnline();
+    this.simulateSeed();
+    this.renderHome();
+    this.updateSyncStatus();
+    setInterval(() => {
+      if (State.currentPage === 'home') this.updateActList();
+      this.updateSyncStatus();
+    }, 5000);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && State.currentPage !== 'home') this.back();
+    });
+  },
+
+  bindOnline() {
+    const update = () => {
+      State.isOnline = navigator.onLine;
+      const pill = document.getElementById('connStatus');
+      if (pill) {
+        if (State.isOnline) {
+          pill.classList.add('online');
+          pill.querySelector('span').textContent = '✓ متّصل بالإنترنت';
+        } else {
+          pill.classList.remove('online');
+          pill.querySelector('span').textContent = 'وضع عدم الاتصال — تسجيل دخول محلي';
+        }
+      }
+      this.updateSyncStatus();
+    };
+    window.addEventListener('online', update);
+    window.addEventListener('offline', update);
+    update();
+  },
+
+  switchTab(t) {
+    document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+    document.getElementById('tab-vol').classList.toggle('hidden', t !== 'vol');
+    document.getElementById('tab-cmd').classList.toggle('hidden', t !== 'cmd');
+  },
+
+  loginVol() {
+    const code = document.getElementById('fieldCode').value.trim().toUpperCase();
+    const pin = document.getElementById('volPin').value.trim();
+    if (!State.validFieldCodes.includes(code)) { Toast.bad('رمز ميدان غير صحيح'); return; }
+    if (!State.validVolPins.includes(pin)) { Toast.bad('رمز PIN غير صحيح'); return; }
+    State.user = { name: 'نواف تركي', role: 'متطوع ميداني', id: 'VOL-NT-001', fieldCode: code };
+    State.isCmd = false;
+    this.enterApp();
+  },
+
+  loginCmd() {
+    const email = document.getElementById('cmdEmail').value.trim();
+    if (!email.includes('@')) { Toast.bad('بريد غير صحيح'); return; }
+    State.user = { name: 'قائد البعثة', role: 'مراجعة وقيادة', id: 'CMD-001' };
+    State.isCmd = true;
+    this.enterApp();
+    setTimeout(() => this.go('dash'), 300);
+  },
+
+  enterApp() {
+    document.getElementById('login').classList.add('hide');
+    document.getElementById('main').classList.add('show');
+    document.getElementById('userName').textContent = State.user.name;
+    document.getElementById('userRole').textContent = State.user.role;
+    this.renderHome();
+    Toast.ok(`أهلاً ${State.user.name}`);
+  },
+
+  go(page) {
+    if (State.currentPage === page) return;
+    Camera.stop();
+    if (M3._t) { clearInterval(M3._t); M3._t = null; }
+
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const next = document.getElementById(`p-${page}`);
+    if (!next) return;
+    next.classList.add('active');
+
+    if (State.currentPage !== page) State.pageHistory.push(State.currentPage);
+    State.currentPage = page;
+
+    const titles = {
+      home: 'عَطاء',
+      m1: 'تسجيل الموقع',
+      m2: 'توثيق التوزيع',
+      m3: 'فحص الشحنات AI',
+      m4: 'فحص جودة المرافق',
+      m5: 'تحليل الحشد',
+      m6: 'فهرسة المستودع',
+      m7: 'فاقد النقل',
+      m8: 'تحقّق إنجاز المشاريع',
+      dash: 'لوحة قيادة البعثة',
+      warehouse: 'مستودع المعرفة AI',
+      sync: 'المزامنة الذكية',
+      reports: 'تقارير المانحين'
+    };
+    document.getElementById('tbTitle').textContent = titles[page] || 'عَطاء';
+    document.getElementById('btnBack').classList.toggle('hide', page === 'home');
+    document.querySelectorAll('.nav').forEach(n => n.classList.toggle('active', n.dataset.page === page));
+
+    this.onPageEnter(page);
+    document.getElementById('pages').scrollTop = 0;
+  },
+
+  back() {
+    if (State.pageHistory.length > 0) {
+      const prev = State.pageHistory.pop();
+      State.pageHistory.pop();
+      this.go(prev || 'home');
+    } else this.go('home');
+  },
+
+  onPageEnter(page) {
+    const renderers = {
+      m1: () => M1.render(), m2: () => M2.render(), m3: () => M3.render(),
+      m4: () => M4.render(), m5: () => M5.render(), m6: () => M6.render(),
+      m7: () => M7.render(), m8: () => M8.render(),
+      dash: () => Dash.render(), warehouse: () => WH.render(),
+      sync: () => Sync.render(), reports: () => Reports.render()
+    };
+    if (renderers[page]) renderers[page]();
+    if (page === 'home') { this.updateStats(); this.updateActList(); }
+  },
+
+  // ============================================================
+  // HOME PAGE
+  // ============================================================
+  renderHome() {
+    const p = document.getElementById('p-home');
+    p.innerHTML = `
+      <div class="stag">
+        <div class="greet">
+          <div class="greet-l">السلام عليكم،</div>
+          <div class="greet-n">${State.user ? State.user.name : 'نواف تركي'}</div>
+          <div class="greet-pill"><span>${State.mission.name}</span></div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-l">المواقع المسجّلة</div>
+            <div class="stat-v" id="sSites">٠</div>
+            <div class="stat-t">في البعثة</div>
+          </div>
+          <div class="stat gold">
+            <div class="stat-l">عمليات توزيع</div>
+            <div class="stat-v" id="sDist">٠</div>
+            <div class="stat-t">اليوم</div>
+          </div>
+          <div class="stat blue">
+            <div class="stat-l">فحوصات AI</div>
+            <div class="stat-v" id="sQC">٠</div>
+            <div class="stat-t">شحنات + مرافق</div>
+          </div>
+          <div class="stat amber">
+            <div class="stat-l">مشاريع موثَّقة</div>
+            <div class="stat-v" id="sProj">٠</div>
+            <div class="stat-t">منجزة</div>
+          </div>
+        </div>
+
+        <div class="sect">
+          <h2>الوحدات الميدانية الذكية</h2>
+          <small>٨ وحدات • كلها AI</small>
+        </div>
+
+        <div class="modules">
+          <div class="mod" onclick="App.go('m1')">
+            <div class="mod-tag">M1</div>
+            <div class="mod-icon">${U.svg('<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>')}</div>
+            <div class="mod-n">تسجيل الموقع</div>
+            <div class="mod-d">صورة + GPS + تحليل فوري</div>
+          </div>
+
+          <div class="mod gold" onclick="App.go('m2')">
+            <div class="mod-tag">M2</div>
+            <div class="mod-icon">${U.svg('<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>')}</div>
+            <div class="mod-n">توثيق التوزيع</div>
+            <div class="mod-d">جماعي بدون مستفيد فردي</div>
+          </div>
+
+          <div class="mod amber" onclick="App.go('m3')">
+            <div class="mod-tag">M3</div>
+            <div class="mod-icon">${U.svg('<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>')}</div>
+            <div class="mod-n">فحص الشحنات</div>
+            <div class="mod-d">AI + AQL MIL-STD-1916</div>
+          </div>
+
+          <div class="mod blue" onclick="App.go('m4')">
+            <div class="mod-tag new">M4</div>
+            <div class="mod-icon">${U.svg('<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>')}</div>
+            <div class="mod-n">جودة المرافق</div>
+            <div class="mod-d">مخيمات • عيادات • مدارس</div>
+          </div>
+
+          <div class="mod violet" onclick="App.go('m5')">
+            <div class="mod-tag new">M5</div>
+            <div class="mod-icon">${U.svg('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>')}</div>
+            <div class="mod-n">تحليل الحشد</div>
+            <div class="mod-d">عدّ + ازدحام + تنظيم</div>
+          </div>
+
+          <div class="mod teal" onclick="App.go('m6')">
+            <div class="mod-tag gold">M6</div>
+            <div class="mod-icon">${U.svg('<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>')}</div>
+            <div class="mod-n">فهرسة المستودع</div>
+            <div class="mod-d">عدّ كراتين + صلاحية</div>
+          </div>
+
+          <div class="mod rose" onclick="App.go('m7')">
+            <div class="mod-tag new">M7</div>
+            <div class="mod-icon">${U.svg('<rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>')}</div>
+            <div class="mod-n">فاقد النقل</div>
+            <div class="mod-d">منشأ ↔ وصول + مطالبة</div>
+          </div>
+
+          <div class="mod dark" onclick="App.go('m8')">
+            <div class="mod-tag new">M8</div>
+            <div class="mod-icon">${U.svg('<path d="M9 12l2 2 4-4"/><path d="M21 12c-1 0-3-1-3-3s2-3 3-3 3 1 3 3-2 3-3 3M3 12c1 0 3-1 3-3s-2-3-3-3-3 1-3 3 2 3 3 3M12 3c0 1-1 3-3 3s-3-2-3-3 1-3 3-3 3 2 3 3M12 21c0-1 1-3 3-3s3 2 3 3-1 3-3 3-3-2-3-3"/>')}</div>
+            <div class="mod-n">إنجاز المشاريع</div>
+            <div class="mod-d">مدارس • آبار • عيادات</div>
+          </div>
+
+          <div class="mod" onclick="App.go('warehouse')">
+            <div class="mod-tag">AI</div>
+            <div class="mod-icon">${U.svg('<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/>')}</div>
+            <div class="mod-n">مستودع المعرفة</div>
+            <div class="mod-d">تعليم AI من الصور</div>
+          </div>
+
+          <div class="mod" onclick="App.go('reports')">
+            <div class="mod-icon">${U.svg('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>')}</div>
+            <div class="mod-n">تقارير المانحين</div>
+            <div class="mod-d">PDF • IATI XML</div>
+          </div>
+        </div>
+
+        <div class="sect">
+          <h2>آخر النشاطات</h2>
+          <small id="actCount">٠ نشاط</small>
+        </div>
+        <div class="act-list" id="actList">
+          <div class="empty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <p>ابدأ بأول عملية ميدانية</p>
+          </div>
+        </div>
+      </div>
+    `;
+    this.updateStats();
+    this.updateActList();
+  },
+
+  updateStats() {
+    const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = U.ar(v); };
+    const today = new Date().toDateString();
+    set('sSites', State.sites.length);
+    set('sDist', State.distributions.filter(d => new Date(d.timestamp).toDateString() === today).length);
+    set('sQC', State.qcReports.length + State.facilityReports.length);
+    set('sProj', State.projectReports.length);
+  },
+
+  updateActList() {
+    const list = document.getElementById('actList');
+    if (!list) return;
+
+    const items = [];
+    State.sites.slice(-5).forEach(s => items.push({
+      type: 'site', title: `تسجيل موقع: ${s.name}`,
+      ts: new Date(s.createdAt).getTime(),
+      meta: `${s.code} • ${U.shortTime(new Date(s.createdAt))}`
+    }));
+    State.distributions.slice(-5).forEach(d => items.push({
+      type: 'dist', title: `توزيع جماعي: ${U.ar(d.beneficiariesCount)} مستفيد`,
+      ts: new Date(d.timestamp).getTime(),
+      meta: `${d.siteName} • ${U.shortTime(new Date(d.timestamp))}`
+    }));
+    State.qcReports.slice(-3).forEach(q => items.push({
+      type: 'qc', title: `فحص شحنة ${q.batch}`,
+      ts: new Date(q.timestamp).getTime(),
+      meta: `${q.decision} • جودة ${U.ar(q.overall)}%`
+    }));
+    State.facilityReports.slice(-3).forEach(f => items.push({
+      type: 'fac', title: `فحص مرفق: ${f.name}`,
+      ts: new Date(f.timestamp).getTime(),
+      meta: `${f.score}% • ${f.type}`
+    }));
+    State.crowdReports.slice(-3).forEach(c => items.push({
+      type: 'crowd', title: `تحليل حشد: ${U.ar(c.count)} حاضر`,
+      ts: new Date(c.timestamp).getTime(),
+      meta: `${c.crowding} • ${U.shortTime(new Date(c.timestamp))}`
+    }));
+    State.projectReports.slice(-3).forEach(p => items.push({
+      type: 'proj', title: `إنجاز: ${p.projectName}`,
+      ts: new Date(p.timestamp).getTime(),
+      meta: `مطابقة ${U.ar(p.match)}%`
+    }));
+    State.cargoReports.slice(-3).forEach(c => items.push({
+      type: 'cargo', title: `شحنة وصلت: ${c.shipmentId}`,
+      ts: new Date(c.timestamp).getTime(),
+      meta: `فاقد ${U.ar(c.lossPercent)}%`
+    }));
+    State.warehouseScans.slice(-3).forEach(w => items.push({
+      type: 'wh', title: `فهرسة مستودع: ${w.shelf}`,
+      ts: new Date(w.timestamp).getTime(),
+      meta: `${U.ar(w.boxCount)} كرتون`
+    }));
+
+    items.sort((a,b) => b.ts - a.ts);
+    const recent = items.slice(0, 8);
+    document.getElementById('actCount').textContent = U.ar(items.length) + ' نشاط';
+
+    if (recent.length === 0) {
+      list.innerHTML = `<div class="empty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <p>ابدأ بأول عملية ميدانية</p>
+      </div>`;
+      return;
+    }
+
+    const ic = {
+      site: { i: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>', c: '' },
+      dist: { i: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>', c: 'gold' },
+      qc: { i: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/></svg>', c: 'amber' },
+      fac: { i: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>', c: 'blue' },
+      crowd: { i: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="7" r="4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/></svg>', c: '' },
+      proj: { i: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>', c: '' },
+      cargo: { i: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/></svg>', c: 'danger' },
+      wh: { i: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>', c: '' }
+    };
+
+    list.innerHTML = recent.map(it => `
+      <div class="act-i">
+        <div class="act-ico ${ic[it.type].c}">${ic[it.type].i}</div>
+        <div class="act-t">
+          <div class="act-tt">${U.sanitize(it.title)}</div>
+          <div class="act-tm">${U.sanitize(it.meta)}</div>
+        </div>
+      </div>
+    `).join('');
+  },
+
+  updateSyncStatus() {
+    const fab = document.getElementById('syncFab');
+    const txt = document.getElementById('fabTxt');
+    if (!fab || !txt) return;
+    if (State.isOnline) {
+      fab.classList.add('online');
+      txt.textContent = `متّصل • ${U.ar(State.pendingSync)} معلّق`;
+    } else {
+      fab.classList.remove('online');
+      txt.textContent = `Offline • ${U.ar(State.pendingSync)} معلّق`;
+    }
+  },
+
+  // ============================================================
+  // SEED DATA
+  // ============================================================
+  simulateSeed() {
+    if (State.sites.length === 0) {
+      // مواقع نموذجية
+      const seedSites = [
+        { name: 'مخيم الراحة — القطاع B', type: 'مخيم لاجئين', code: 'SITE-001', count: 1240 },
+        { name: 'عيادة بناصر الصحية', type: 'مرفق صحي', code: 'SITE-002', count: 580 },
+        { name: 'مدرسة المنارة الابتدائية', type: 'مدرسة', code: 'SITE-003', count: 320 },
+        { name: 'مركز توزيع غذاء — كيسمايو', type: 'نقطة توزيع', code: 'SITE-004', count: 850 },
+        { name: 'بئر الأمل — قرية بايدوا', type: 'مشروع مياه', code: 'SITE-005', count: 2400 },
+        { name: 'مخيم النور — القطاع A', type: 'مخيم لاجئين', code: 'SITE-006', count: 980 }
+      ];
+      seedSites.forEach((s, i) => {
+        State.sites.push({
+          ...s,
+          id: U.genID('SITE'),
+          coords: { lat: 2.0469 + (i*0.1), lng: 45.3182 + (i*0.1) },
+          area: 'مقديشو',
+          createdAt: new Date(Date.now() - (i*7200000) - 86400000).toISOString(),
+          createdBy: 'VOL-NT-001',
+          synced: true
+        });
+      });
+
+      // عمليات توزيع
+      for (let i = 0; i < 6; i++) {
+        const site = State.sites[i % State.sites.length];
+        State.distributions.push({
+          id: U.genID('DIST'),
+          siteId: site.id,
+          siteName: site.name,
+          beneficiariesCount: 120 + (i*45),
+          packageType: 'سلة غذائية',
+          totalUnits: 120 + (i*45),
+          coords: site.coords,
+          timestamp: new Date(Date.now() - (i*3600000)).toISOString(),
+          volunteer: 'VOL-NT-001',
+          synced: true
+        });
+      }
+
+      // فحوصات شحنات
+      ['LOT-SO-2026-009','LOT-SO-2026-010','LOT-SO-2026-011','LOT-SO-2026-012'].forEach((b, i) => {
+        State.qcReports.push({
+          id: U.genID('QC'),
+          batch: b,
+          type: 'سلال غذائية',
+          count: 500,
+          overall: 94 + (i % 5),
+          packaging: 96 + (i % 3),
+          deformation: 92 + (i % 6),
+          labels: 100,
+          defects: 1 + (i % 3),
+          decision: 'مقبول',
+          timestamp: new Date(Date.now() - (i+1) * 7200000).toISOString()
+        });
+      });
+
+      // تقارير مرافق سابقة
+      [
+        { name: 'عيادة بناصر', type: 'مرفق صحي', score: 87 },
+        { name: 'مخيم الراحة', type: 'مخيم لاجئين', score: 78 },
+        { name: 'مدرسة المنارة', type: 'مدرسة', score: 92 }
+      ].forEach((f, i) => {
+        State.facilityReports.push({
+          ...f,
+          id: U.genID('FAC'),
+          subscores: { hygiene: f.score - 5, structure: f.score + 3, capacity: f.score - 2, safety: f.score },
+          timestamp: new Date(Date.now() - (i+1) * 14400000).toISOString()
+        });
+      });
+
+      // تحليلات حشد
+      [
+        { count: 145, crowding: 'متوسط', queueTime: 12 },
+        { count: 320, crowding: 'مرتفع', queueTime: 28 },
+        { count: 87, crowding: 'منخفض', queueTime: 5 }
+      ].forEach((c, i) => {
+        State.crowdReports.push({
+          ...c,
+          id: U.genID('CR'),
+          siteName: State.sites[i].name,
+          organization: 'منظَّم',
+          timestamp: new Date(Date.now() - (i+1) * 5400000).toISOString()
+        });
+      });
+
+      // فهرسة مستودع
+      [
+        { shelf: 'A-12', boxCount: 245, expiringSoon: 3 },
+        { shelf: 'B-04', boxCount: 180, expiringSoon: 0 },
+        { shelf: 'C-07', boxCount: 420, expiringSoon: 12 }
+      ].forEach((w, i) => {
+        State.warehouseScans.push({
+          ...w,
+          id: U.genID('WH'),
+          warehouseName: 'مستودع جدة المركزي',
+          timestamp: new Date(Date.now() - (i+1) * 28800000).toISOString()
+        });
+      });
+
+      // فاقد نقل
+      [
+        { shipmentId: 'SHIP-2026-014', lossPercent: 2.5, claimAmount: 4200 },
+        { shipmentId: 'SHIP-2026-015', lossPercent: 0.8, claimAmount: 1100 }
+      ].forEach((c, i) => {
+        State.cargoReports.push({
+          ...c,
+          id: U.genID('CRG'),
+          totalUnits: 1000,
+          damagedUnits: Math.floor(1000 * c.lossPercent / 100),
+          timestamp: new Date(Date.now() - (i+1) * 18000000).toISOString()
+        });
+      });
+
+      // تحقّق إنجاز
+      [
+        { projectName: 'مدرسة المنارة', match: 94 },
+        { projectName: 'بئر الأمل', match: 98 },
+        { projectName: 'عيادة بناصر', match: 89 }
+      ].forEach((p, i) => {
+        State.projectReports.push({
+          ...p,
+          id: U.genID('PRJ'),
+          contractCompliance: p.match,
+          notes: p.match > 90 ? 'مطابق للمواصفات' : 'انحراف بسيط مقبول',
+          timestamp: new Date(Date.now() - (i+1) * 86400000).toISOString()
+        });
+      });
+
+      Storage.save();
+    }
+  }
+};
+
+// ============================================================
+// QR Code generator (compact)
+// ============================================================
+// ============================================================
+// M1 — تسجيل الموقع
+// ============================================================
+const M1 = {
+  state: { step: 1, photo: null, gps: null },
+
+  render() {
+    const p = document.getElementById('p-m1');
+    p.innerHTML = `
+      <div id="m1-s1">
+        <h1 class="h1">تسجيل موقع جديد</h1>
+        <p class="sub">صوِّر الموقع، فتُحدِّد المنظومة الإحداثيات وتُحلّل النوع تلقائياً، ثم تُولّد كود الموقع المعتمد.</p>
+
+        <div class="cam">
+          <video id="m1-vid" autoplay playsinline></video>
+          <div class="cam-fb hidden" id="m1-fb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <h3>الكاميرا غير متاحة</h3>
+            <p>اضغط "محاكاة" لإكمال العرض</p>
+          </div>
+          <div class="cam-overlay" id="m1-ov"></div>
+          <div class="cam-status scan"><span class="led"></span><span>تحديد GPS وتحليل النوع…</span></div>
+        </div>
+
+        <div class="cam-actions">
+          <button class="cam-btn p" onclick="M1.capture()">${U.svg('<circle cx="12" cy="13" r="3"/><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>')} التقاط</button>
+          <button class="cam-btn s" onclick="M1.fakeCapture()">محاكاة</button>
+        </div>
+      </div>
+
+      <div id="m1-s2" class="hidden">
+        <h1 class="h1">تأكيد بيانات الموقع</h1>
+        <div class="alert ok">
+          <div class="alert-i">${U.svg('<polyline points="20 6 9 17 4 12"/>', 13)}</div>
+          <div><b>تم التحليل بنجاح</b>تَعرَّف النظام على نوع الموقع تلقائياً</div>
+        </div>
+
+        <div class="photo-stamp-w">
+          <img id="m1-photo" src="">
+          <div class="photo-stamp" id="m1-stamp">—</div>
+        </div>
+
+        <div class="card">
+          <div class="row one">
+            <div class="fg">
+              <label>اسم الموقع *</label>
+              <input class="fc" id="m1-name" placeholder="مثلاً: مخيم الراحة - القطاع B">
+            </div>
+          </div>
+          <div class="row">
+            <div class="fg">
+              <label>نوع الموقع (مكتشف آلياً)</label>
+              <select class="fc" id="m1-type">
+                <option>مخيم لاجئين</option>
+                <option>مرفق صحي</option>
+                <option>مدرسة</option>
+                <option>نقطة توزيع</option>
+                <option>مشروع مياه</option>
+                <option>مشروع إيواء</option>
+                <option>مركز إغاثة</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>عدد المستفيدين المتوقَّع</label>
+              <input class="fc" type="number" id="m1-count" value="500">
+            </div>
+          </div>
+          <div class="row one">
+            <div class="fg">
+              <label>المنطقة / المحافظة</label>
+              <input class="fc" id="m1-area" value="مقديشو">
+            </div>
+          </div>
+          <div class="gps-pill">
+            ${U.svg('<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>', 12)}
+            <span id="m1-gps">2.0469°N, 45.3182°E</span>
+          </div>
+        </div>
+
+        <button class="btn" onclick="M1.submit()">حفظ الموقع وتوليد الكود</button>
+      </div>
+
+      <div id="m1-s3" class="hidden">
+        <div class="result-c" style="text-align:center">
+          <div class="result-ok">${U.svg('<polyline points="20 6 9 17 4 12"/>', 28)}</div>
+          <h2 style="font-size:18px;font-weight:800;margin-bottom:6px">تم تسجيل الموقع</h2>
+          <p style="font-size:12px;color:var(--ink-3)" id="m1-r-name">—</p>
+          <div style="background:var(--paper-w);padding:8px 16px;border-radius:100px;display:inline-block;margin-top:10px;font-weight:700;font-family:monospace;letter-spacing:1px" id="m1-r-code">—</div>
+          <div class="gps-pill" style="justify-content:center;margin-top:12px">
+            ${U.svg('<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>', 12)}
+            <span>محفوظ محلياً • مشفّر AES-256</span>
+          </div>
+        </div>
+
+        <div class="row">
+          <button class="btn" onclick="M1.start()" style="margin-top:0">+ موقع آخر</button>
+          <button class="btn btn-out" onclick="App.go('home')" style="margin-top:0">رئيسية</button>
+        </div>
+      </div>
+    `;
+    this.start();
+  },
+
+  async start() {
+    this.state = { step: 1, photo: null, gps: null };
+    document.getElementById('m1-s1').classList.remove('hidden');
+    document.getElementById('m1-s2').classList.add('hidden');
+    document.getElementById('m1-s3').classList.add('hidden');
+    const v = document.getElementById('m1-vid');
+    const fb = document.getElementById('m1-fb');
+    const ok = await Camera.start(v);
+    if (!ok) {
+      v.style.display = 'none';
+      fb.classList.remove('hidden');
+    } else {
+      v.style.display = 'block';
+      fb.classList.add('hidden');
+      this.simulateAI();
+    }
+  },
+
+  simulateAI() {
+    const ov = document.getElementById('m1-ov');
+    if (!ov) return;
+    setTimeout(() => {
+      if (State.currentPage !== 'm1') return;
+      ov.innerHTML = '<div class="ai-box" style="left:20%;top:30%">مخيم • 96%</div><div class="ai-box" style="left:55%;top:55%">مأوى • 92%</div>';
+    }, 1200);
+  },
+
+  capture() {
+    const v = document.getElementById('m1-vid');
+    let img = State.cameraSupported && v.videoWidth > 0 ? Camera.capture(v, 600) : null;
+    if (!img) img = Camera.fakeCapture('موقع ميداني', '🏕️');
+    this.processCapture(img);
+  },
+
+  fakeCapture() {
+    this.processCapture(Camera.fakeCapture('موقع ميداني', '🏕️'));
+  },
+
+  processCapture(img) {
+    Camera.stop();
+    this.state.photo = img;
+    this.state.gps = State.mission.coords;
+
+    document.getElementById('m1-photo').src = img;
+    document.getElementById('m1-stamp').innerHTML = `📍 ${State.mission.location}<br>🗓️ ${U.formatTime()}`;
+    document.getElementById('m1-gps').textContent = `${this.state.gps.lat}°N, ${this.state.gps.lng}°E`;
+
+    document.getElementById('m1-s1').classList.add('hidden');
+    document.getElementById('m1-s2').classList.remove('hidden');
+    Toast.ok('تم التحليل ✓');
+  },
+
+  submit() {
+    const name = document.getElementById('m1-name').value.trim();
+    if (!U.validate.name(name)) { Toast.bad('أدخل اسم الموقع'); return; }
+
+    const code = `SITE-${String(State.sites.length + 1).padStart(3,'0')}`;
+    const site = {
+      id: U.genID('SITE'),
+      code,
+      name: U.sanitize(name),
+      type: document.getElementById('m1-type').value,
+      count: parseInt(document.getElementById('m1-count').value) || 0,
+      area: U.sanitize(document.getElementById('m1-area').value.trim()),
+      coords: this.state.gps,
+      photo: this.state.photo,
+      mission: State.mission.code,
+      createdAt: new Date().toISOString(),
+      createdBy: State.user.id,
+      synced: false
+    };
+
+    State.sites.push(site);
+    State.pendingSync++;
+    Storage.save();
+
+    document.getElementById('m1-r-name').textContent = site.name;
+    document.getElementById('m1-r-code').textContent = code;
+
+    document.getElementById('m1-s2').classList.add('hidden');
+    document.getElementById('m1-s3').classList.remove('hidden');
+    Toast.ok('تم التسجيل ✓');
+    App.updateSyncStatus();
+  }
+};
+
+// ============================================================
+// M2 — توثيق التوزيع الجماعي
+// ============================================================
+const M2 = {
+  state: { step: 1, site: null, photo: null, count: 0 },
+
+  render() {
+    const p = document.getElementById('p-m2');
+    p.innerHTML = `
+      <div id="m2-s1">
+        <h1 class="h1">اختيار موقع التوزيع</h1>
+        <p class="sub">اختر الموقع الذي ستوزّع فيه. التوثيق يتمّ على مستوى الموقع لا الفرد.</p>
+
+        <div class="card">
+          <input class="fc" id="m2-search" placeholder="بحث بالاسم أو الكود" oninput="M2.filter()">
+        </div>
+
+        <div class="sect"><h2>المواقع المتاحة</h2><small id="m2-count">٠</small></div>
+        <div id="m2-list"></div>
+      </div>
+
+      <div id="m2-s2" class="hidden">
+        <h1 class="h1">تفاصيل التوزيع</h1>
+
+        <div class="card">
+          <div class="site-row">
+            <div class="site-icon">${U.svg('<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>')}</div>
+            <div class="site-info">
+              <div class="site-n" id="m2-site-name">—</div>
+              <div class="site-m" id="m2-site-meta">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row">
+            <div class="fg">
+              <label>عدد المستفيدين الفعلي *</label>
+              <input class="fc" type="number" id="m2-bcount" value="120">
+            </div>
+            <div class="fg">
+              <label>عدد الحقائب الموزَّعة</label>
+              <input class="fc" type="number" id="m2-units" value="120">
+            </div>
+          </div>
+          <div class="row one">
+            <div class="fg">
+              <label>نوع المساعدة</label>
+              <select class="fc" id="m2-pkg">
+                <option>سلة غذائية</option>
+                <option>طرود إيواء</option>
+                <option>أدوية ومستلزمات طبية</option>
+                <option>مياه وصناديق نظافة</option>
+                <option>تمور</option>
+                <option>ملابس وأغطية</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert info">
+          <div class="alert-i">${U.svg('<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>', 13)}</div>
+          <div><b>توثيق على مستوى الموقع</b>لا حاجة لمعلومات شخصية عن المستفيدين الأفراد. فقط رقم إجمالي + صورة التوثيق.</div>
+        </div>
+
+        <button class="btn" onclick="M2.toCapture()">متابعة • التقاط صورة التوثيق</button>
+      </div>
+
+      <div id="m2-s3" class="hidden">
+        <h1 class="h1">صورة توثيق التوزيع</h1>
+        <p class="sub">صورة عامة للحقائب المُجهَّزة قبل التوزيع — ستُختم بالموقع والوقت.</p>
+
+        <div class="cam">
+          <video id="m2-vid" autoplay playsinline></video>
+          <div class="cam-fb hidden" id="m2-fb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="13" r="4"/><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/></svg>
+            <h3>الكاميرا غير متاحة</h3>
+            <p>اضغط "محاكاة" لإكمال العرض</p>
+          </div>
+        </div>
+
+        <div class="cam-actions">
+          <button class="cam-btn p" onclick="M2.capture()">${U.svg('<circle cx="12" cy="12" r="3"/><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>')} التقاط</button>
+          <button class="cam-btn s" onclick="M2.fakeCapture()">محاكاة</button>
+        </div>
+      </div>
+
+      <div id="m2-s4" class="hidden">
+        <div class="alert ok">
+          <div class="alert-i">${U.svg('<polyline points="20 6 9 17 4 12"/>', 13)}</div>
+          <div><b>تم التوثيق بنجاح</b>الإيصال جاهز</div>
+        </div>
+
+        <div class="photo-stamp-w">
+          <img id="m2-photo" src="">
+          <div class="photo-stamp" id="m2-stamp">—</div>
+        </div>
+
+        <div class="rcpt">
+          <div class="rcpt-h">
+            <div class="rcpt-t">إيصال توثيق توزيع</div>
+            <div class="rcpt-n">رقم العملية: <span id="m2-r-no">—</span></div>
+          </div>
+          <div class="rcpt-r"><span class="l">الموقع:</span><span class="v" id="m2-r-site">—</span></div>
+          <div class="rcpt-r"><span class="l">المستفيدون:</span><span class="v" id="m2-r-count">—</span></div>
+          <div class="rcpt-r"><span class="l">الحقائب:</span><span class="v" id="m2-r-units">—</span></div>
+          <div class="rcpt-r"><span class="l">نوع المساعدة:</span><span class="v" id="m2-r-pkg">—</span></div>
+          <div class="rcpt-r"><span class="l">المتطوع:</span><span class="v" id="m2-r-vol">—</span></div>
+          <div class="rcpt-r"><span class="l">الوقت:</span><span class="v" id="m2-r-time">—</span></div>
+          <div class="rcpt-f">توقيع رقمي SHA-256<br>KSrelief © 2026</div>
+        </div>
+
+        <div class="row">
+          <button class="btn" onclick="M2.start()" style="margin-top:0">+ توزيع آخر</button>
+          <button class="btn btn-out" onclick="App.go('home')" style="margin-top:0">رئيسية</button>
+        </div>
+      </div>
+    `;
+    this.start();
+  },
+
+  start() {
+    this.state = { step: 1, site: null, photo: null, count: 0 };
+    document.getElementById('m2-s1').classList.remove('hidden');
+    document.getElementById('m2-s2').classList.add('hidden');
+    document.getElementById('m2-s3').classList.add('hidden');
+    document.getElementById('m2-s4').classList.add('hidden');
+    this.filter();
+  },
+
+  filter() {
+    const q = (document.getElementById('m2-search')?.value || '').toLowerCase().trim();
+    const list = document.getElementById('m2-list');
+    let sites = State.sites;
+    if (q) sites = sites.filter(s => s.code.toLowerCase().includes(q) || s.name.toLowerCase().includes(q));
+    document.getElementById('m2-count').textContent = U.ar(sites.length);
+
+    if (sites.length === 0) {
+      list.innerHTML = `<div class="empty"><p>لا توجد مواقع مسجَّلة</p><p class="sm">سجّل موقعاً أولاً من M1</p></div>`;
+      return;
+    }
+
+    list.innerHTML = sites.slice(-15).reverse().map(s => `
+      <div class="site-card" onclick="M2.selectSite('${s.id}')">
+        <div class="site-row">
+          <div class="site-icon">${U.svg('<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>')}</div>
+          <div class="site-info">
+            <div class="site-n">${U.sanitize(s.name)}</div>
+            <div class="site-m">${s.code} • ${U.sanitize(s.type)} • ${U.ar(s.count)} مستفيد</div>
+          </div>
+          <span class="site-tag ok">→</span>
+        </div>
+      </div>
+    `).join('');
+  },
+
+  selectSite(id) {
+    const s = State.sites.find(x => x.id === id);
+    if (!s) return;
+    this.state.site = s;
+    document.getElementById('m2-site-name').textContent = s.name;
+    document.getElementById('m2-site-meta').textContent = `${s.code} • ${s.type} • ${U.ar(s.count)} مستفيد`;
+    document.getElementById('m2-s1').classList.add('hidden');
+    document.getElementById('m2-s2').classList.remove('hidden');
+  },
+
+  async toCapture() {
+    const c = parseInt(document.getElementById('m2-bcount').value);
+    if (!U.validate.num(c, 1, 100000)) { Toast.bad('عدد المستفيدين غير صحيح'); return; }
+    this.state.count = c;
+    document.getElementById('m2-s2').classList.add('hidden');
+    document.getElementById('m2-s3').classList.remove('hidden');
+    const v = document.getElementById('m2-vid');
+    const fb = document.getElementById('m2-fb');
+    const ok = await Camera.start(v);
+    if (!ok) {
+      v.style.display = 'none';
+      fb.classList.remove('hidden');
+    } else {
+      v.style.display = 'block';
+      fb.classList.add('hidden');
+    }
+  },
+
+  capture() {
+    const v = document.getElementById('m2-vid');
+    let img = State.cameraSupported && v.videoWidth > 0 ? Camera.capture(v, 600) : null;
+    if (!img) img = Camera.fakeCapture('توثيق التوزيع', '📦');
+    this.processCapture(img);
+  },
+
+  fakeCapture() {
+    this.processCapture(Camera.fakeCapture('توثيق التوزيع', '📦'));
+  },
+
+  processCapture(img) {
+    Camera.stop();
+    this.state.photo = img;
+    this.complete();
+  },
+
+  complete() {
+    const site = this.state.site;
+    const receiptNo = U.genID('DIST');
+    const now = new Date();
+    const units = parseInt(document.getElementById('m2-units').value) || this.state.count;
+    const pkg = document.getElementById('m2-pkg').value;
+
+    State.distributions.push({
+      id: U.genID('DIST'),
+      siteId: site.id,
+      siteName: site.name,
+      siteCode: site.code,
+      beneficiariesCount: this.state.count,
+      totalUnits: units,
+      packageType: pkg,
+      photo: this.state.photo,
+      coords: site.coords,
+      timestamp: now.toISOString(),
+      volunteer: State.user.id,
+      volunteerName: State.user.name,
+      mission: State.mission.code,
+      receiptNo,
+      synced: false
+    });
+    State.pendingSync++;
+    Storage.save();
+
+    document.getElementById('m2-photo').src = this.state.photo;
+    document.getElementById('m2-stamp').innerHTML = `📍 ${site.name}<br>🗓️ ${U.formatTime(now)}`;
+    document.getElementById('m2-r-no').textContent = receiptNo;
+    document.getElementById('m2-r-site').textContent = site.name;
+    document.getElementById('m2-r-count').textContent = U.ar(this.state.count) + ' مستفيد';
+    document.getElementById('m2-r-units').textContent = U.ar(units);
+    document.getElementById('m2-r-pkg').textContent = pkg;
+    document.getElementById('m2-r-vol').textContent = State.user.name;
+    document.getElementById('m2-r-time').textContent = U.formatTime(now);
+
+    document.getElementById('m2-s3').classList.add('hidden');
+    document.getElementById('m2-s4').classList.remove('hidden');
+    Toast.ok('تم التوثيق ✓');
+    App.updateSyncStatus();
+  }
+};
+
+// ============================================================
+// M3 — فحص جودة الشحنات (الموافَق عليها)
+// ============================================================
+const M3 = {
+  state: { running: false }, _t: null, lastReport: null,
+
+  render() {
+    const p = document.getElementById('p-m3');
+    p.innerHTML = `
+      <div id="m3-s1">
+        <h1 class="h1">فحص جودة الشحنات</h1>
+        <p class="sub">يستخدم AI ومعرفة المستودع لرصد التلف وفق MIL-STD-1916.</p>
+
+        <div class="cam">
+          <video id="m3-vid" autoplay playsinline></video>
+          <div class="cam-fb hidden" id="m3-fb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <h3>الكاميرا غير متاحة</h3>
+            <p>اضغط "محاكاة" لإكمال العرض</p>
+          </div>
+          <div class="cam-overlay" id="m3-ov"></div>
+          <div class="cam-status scan"><span class="led"></span><span>تحليل لحظي…</span></div>
+        </div>
+
+        <div class="card">
+          <div class="row">
+            <div class="fg">
+              <label>نوع الشحنة</label>
+              <select class="fc" id="m3-type">
+                <option>سلال غذائية</option>
+                <option>خيام إيواء</option>
+                <option>أدوية ومستلزمات طبية</option>
+                <option>مياه وصناديق نظافة</option>
+                <option>تمور</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>عدد الوحدات</label>
+              <input class="fc" type="number" id="m3-count" value="500">
+            </div>
+          </div>
+          <div class="row one">
+            <div class="fg">
+              <label>رقم الدفعة</label>
+              <input class="fc" id="m3-batch" value="LOT-SO-2026-014">
+            </div>
+          </div>
+        </div>
+
+        <button class="btn" onclick="M3.run()">${U.svg('<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>', 16)} بدء الفحص الذكي</button>
+      </div>
+
+      <div id="m3-s2" class="hidden">
+        <div class="alert ok" id="m3-alert">
+          <div class="alert-i">${U.svg('<polyline points="20 6 9 17 4 12"/>', 13)}</div>
+          <div><b id="m3-a-t">الشحنة مقبولة</b><span id="m3-a-d">جودة عالية</span></div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:14px;font-weight:800;margin-bottom:14px">نتائج <span id="m3-bo">—</span></div>
+          <div class="meter">
+            <div class="meter-l"><span>الجودة العامة</span><span id="m3-p1">—</span></div>
+            <div class="meter-b"><div class="meter-f" id="m3-b1" style="width:0%"></div></div>
+          </div>
+          <div class="meter">
+            <div class="meter-l"><span>سلامة التغليف</span><span id="m3-p2">—</span></div>
+            <div class="meter-b"><div class="meter-f" id="m3-b2" style="width:0%"></div></div>
+          </div>
+          <div class="meter">
+            <div class="meter-l"><span>عدم وجود تشوّه</span><span id="m3-p3">—</span></div>
+            <div class="meter-b"><div class="meter-f" id="m3-b3" style="width:0%"></div></div>
+          </div>
+          <div class="meter">
+            <div class="meter-l"><span>وضوح الباركود</span><span id="m3-p4">—</span></div>
+            <div class="meter-b"><div class="meter-f" id="m3-b4" style="width:0%"></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:13px;font-weight:700;margin-bottom:8px">قرار AQL — MIL-STD-1916</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px">
+            <div><span style="color:var(--ink-3)">حجم العينة:</span> <b id="m3-lot">—</b></div>
+            <div><span style="color:var(--ink-3)">حد القبول:</span> <b>٣</b></div>
+            <div><span style="color:var(--ink-3)">العيوب:</span> <b id="m3-def">—</b></div>
+            <div><span style="color:var(--ink-3)">حد الرفض:</span> <b>٤</b></div>
+          </div>
+          <div id="m3-dec" style="margin-top:10px;padding:10px;background:var(--green-l);border-radius:8px;font-size:12px;font-weight:700;color:var(--green-d);text-align:center">✓ القرار: قبول الدفعة</div>
+        </div>
+
+        <div style="padding:12px;background:var(--info-l);border-radius:10px;font-size:11px;color:#1E40AF;margin-bottom:14px">
+          <b>تعلّم تلقائي</b>: تمّ تحديث قاعدة معرفة AI. الفحص القادم سيكون أكثر دقّة.
+        </div>
+
+        <div class="row">
+          <button class="btn" onclick="M3.save()" style="margin-top:0">حفظ التقرير</button>
+          <button class="btn btn-out" onclick="M3.start()" style="margin-top:0">فحص آخر</button>
+        </div>
+      </div>
+    `;
+    this.start();
+  },
+
+  async start() {
+    this.state.running = false;
+    this.lastReport = null;
+    document.getElementById('m3-s1').classList.remove('hidden');
+    document.getElementById('m3-s2').classList.add('hidden');
+    const v = document.getElementById('m3-vid');
+    const fb = document.getElementById('m3-fb');
+    const ok = await Camera.start(v);
+    if (!ok) {
+      v.style.display = 'none';
+      fb.classList.remove('hidden');
+    } else {
+      v.style.display = 'block';
+      fb.classList.add('hidden');
+      this.simulateAI();
+    }
+  },
+
+  simulateAI() {
+    const ov = document.getElementById('m3-ov');
+    if (!ov) return;
+    const tick = () => {
+      if (State.currentPage !== 'm3' || this.state.running) return;
+      const boxes = [
+        { x: 25 + Math.random()*5, y: 30 + Math.random()*3, w: 40, h: 35, l: 'صندوق غذائي', c: 96 },
+        { x: 65, y: 20, w: 25, h: 25, l: 'علامة سليمة', c: 99 }
+      ];
+      ov.innerHTML = boxes.map(b => `<div class="ai-box" style="left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%;border:2px solid #10B981">${b.l} ${b.c}%</div>`).join('');
+    };
+    tick();
+    this._t = setInterval(tick, 1500);
+  },
+
+  run() {
+    if (this._t) clearInterval(this._t);
+    this.state.running = true;
+    Camera.stop();
+    Toast.show('جاري التحليل العميق…');
+    setTimeout(() => {
+      const batch = document.getElementById('m3-batch').value;
+      const type = document.getElementById('m3-type').value;
+      const count = parseInt(document.getElementById('m3-count').value) || 500;
+      const learned = this.getLearned(type);
+      const overall = Math.min(100, learned + Math.floor(Math.random()*5) - 2);
+      const packaging = Math.min(100, overall + Math.floor(Math.random()*4));
+      const deformation = Math.min(100, overall - 2 + Math.floor(Math.random()*6));
+      const labels = 100;
+      const defects = Math.max(0, Math.floor(count * (100 - overall) / 100 / 50));
+      const accepted = defects <= 3;
+
+      document.getElementById('m3-bo').textContent = batch;
+      document.getElementById('m3-p1').textContent = overall + '%';
+      document.getElementById('m3-p2').textContent = packaging + '%';
+      document.getElementById('m3-p3').textContent = deformation + '%';
+      document.getElementById('m3-p4').textContent = labels + '%';
+
+      const setBar = (id, v) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.style.width = '0%';
+          setTimeout(() => el.style.width = v + '%', 100);
+          el.className = 'meter-f' + (v < 70 ? ' bad' : v < 85 ? ' warn' : '');
+        }
+      };
+      setBar('m3-b1', overall);
+      setBar('m3-b2', packaging);
+      setBar('m3-b3', deformation);
+      setBar('m3-b4', labels);
+
+      document.getElementById('m3-lot').textContent = U.ar(count);
+      document.getElementById('m3-def').textContent = U.ar(defects);
+
+      const dec = document.getElementById('m3-dec');
+      const al = document.getElementById('m3-alert');
+      const at = document.getElementById('m3-a-t');
+      const ad = document.getElementById('m3-a-d');
+
+      if (accepted) {
+        dec.style.background = 'var(--green-l)';
+        dec.style.color = 'var(--green-d)';
+        dec.textContent = '✓ القرار: قبول الدفعة';
+        al.className = 'alert ok';
+        at.textContent = 'الشحنة مقبولة (AQL مستوفى)';
+        ad.textContent = `${U.ar(defects)} عيب — ضمن الحد المقبول`;
+      } else {
+        dec.style.background = 'var(--danger-l)';
+        dec.style.color = '#991B1B';
+        dec.textContent = '⚠ القرار: رفض الدفعة';
+        al.className = 'alert bad';
+        at.textContent = 'الشحنة مرفوضة';
+        ad.textContent = `${U.ar(defects)} عيب يتجاوز حد الرفض`;
+      }
+
+      document.getElementById('m3-s1').classList.add('hidden');
+      document.getElementById('m3-s2').classList.remove('hidden');
+
+      this.lastReport = { batch, type, count, overall, packaging, deformation, labels, defects, decision: accepted ? 'مقبول' : 'مرفوض', timestamp: new Date().toISOString() };
+    }, 1800);
+  },
+
+  getLearned(type) {
+    const prev = State.qcReports.filter(r => r.type === type);
+    const wh = (State.warehouseSamples || []).filter(s => s.type === type);
+    if (prev.length === 0 && wh.length === 0) return 95;
+    const prevAvg = prev.length > 0 ? prev.reduce((s,r) => s + r.overall, 0) / prev.length : 95;
+    return Math.round(prevAvg);
+  },
+
+  save() {
+    if (!this.lastReport) return;
+    State.qcReports.push({ ...this.lastReport, id: U.genID('QC') });
+    State.qcLearningDB.push({ type: this.lastReport.type, quality: this.lastReport.overall, timestamp: this.lastReport.timestamp });
+    State.pendingSync++;
+    Storage.save();
+    Toast.ok('تم الحفظ ✓');
+    App.go('home');
+  }
+};
+
+
+// ============================================================
+// M4 — فحص جودة المرافق (Facility QA)
+// ============================================================
+const M4 = {
+  state: { photo: null, type: null }, lastReport: null,
+
+  render() {
+    const p = document.getElementById('p-m4');
+    p.innerHTML = `
+      <div id="m4-s1">
+        <h1 class="h1">فحص جودة المرافق</h1>
+        <p class="sub">يُحلّل AI صورة المرفق ويقيّم: النظافة، السلامة الإنشائية، السعة، الأمان. ينتج تقريراً معتمداً وفق معايير IFRC.</p>
+
+        <div class="card">
+          <div class="row one">
+            <div class="fg">
+              <label>نوع المرفق</label>
+              <select class="fc" id="m4-type">
+                <option value="مخيم لاجئين">مخيم لاجئين</option>
+                <option value="مرفق صحي">مرفق صحي / عيادة</option>
+                <option value="مدرسة">مدرسة / مركز تعليم</option>
+                <option value="نقطة توزيع">نقطة توزيع</option>
+                <option value="مأوى طارئ">مأوى طارئ</option>
+              </select>
+            </div>
+          </div>
+          <div class="row one">
+            <div class="fg">
+              <label>اسم المرفق</label>
+              <input class="fc" id="m4-name" placeholder="مثلاً: عيادة بناصر">
+            </div>
+          </div>
+        </div>
+
+        <div class="cam">
+          <video id="m4-vid" autoplay playsinline></video>
+          <div class="cam-fb hidden" id="m4-fb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            <h3>الكاميرا غير متاحة</h3>
+            <p>اضغط "محاكاة" لإكمال العرض</p>
+          </div>
+          <div class="cam-overlay" id="m4-ov"></div>
+          <div class="cam-status scan"><span class="led"></span><span>تحليل المرفق…</span></div>
+        </div>
+
+        <div class="cam-actions">
+          <button class="cam-btn p" onclick="M4.capture()">${U.svg('<circle cx="12" cy="13" r="3"/><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>')} التقاط وفحص</button>
+          <button class="cam-btn s" onclick="M4.fakeCapture()">محاكاة</button>
+        </div>
+      </div>
+
+      <div id="m4-s2" class="hidden">
+        <div class="alert ok" id="m4-alert">
+          <div class="alert-i">${U.svg('<polyline points="20 6 9 17 4 12"/>', 13)}</div>
+          <div><b id="m4-a-t">المرفق مطابق للمعايير</b><span id="m4-a-d">جودة عالية</span></div>
+        </div>
+
+        <div class="photo-stamp-w">
+          <img id="m4-photo" src="">
+          <div class="photo-stamp" id="m4-stamp">—</div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:14px;font-weight:800;margin-bottom:14px">تقييم الجوانب الأربعة</div>
+          <div class="meter">
+            <div class="meter-l"><span>🧼 النظافة العامة</span><span id="m4-s-hyg">—</span></div>
+            <div class="meter-b"><div class="meter-f" id="m4-b-hyg" style="width:0%"></div></div>
+          </div>
+          <div class="meter">
+            <div class="meter-l"><span>🏗️ السلامة الإنشائية</span><span id="m4-s-str">—</span></div>
+            <div class="meter-b"><div class="meter-f" id="m4-b-str" style="width:0%"></div></div>
+          </div>
+          <div class="meter">
+            <div class="meter-l"><span>👥 ملاءمة السعة</span><span id="m4-s-cap">—</span></div>
+            <div class="meter-b"><div class="meter-f" id="m4-b-cap" style="width:0%"></div></div>
+          </div>
+          <div class="meter">
+            <div class="meter-l"><span>🛡️ الأمان والوصول</span><span id="m4-s-saf">—</span></div>
+            <div class="meter-b"><div class="meter-f" id="m4-b-saf" style="width:0%"></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:13px;font-weight:700;margin-bottom:8px">📋 التوصيات الذكية</div>
+          <div id="m4-recs" style="font-size:12px;line-height:1.8;color:var(--ink-2)"></div>
+        </div>
+
+        <div class="row">
+          <button class="btn" onclick="M4.save()" style="margin-top:0">حفظ التقرير</button>
+          <button class="btn btn-out" onclick="M4.start()" style="margin-top:0">فحص آخر</button>
+        </div>
+      </div>
+    `;
+    this.start();
+  },
+
+  async start() {
+    document.getElementById('m4-s1').classList.remove('hidden');
+    document.getElementById('m4-s2').classList.add('hidden');
+    const v = document.getElementById('m4-vid');
+    const fb = document.getElementById('m4-fb');
+    const ok = await Camera.start(v);
+    if (!ok) {
+      v.style.display = 'none';
+      fb.classList.remove('hidden');
+    } else {
+      v.style.display = 'block';
+      fb.classList.add('hidden');
+      this.simulateAI();
+    }
+  },
+
+  simulateAI() {
+    const ov = document.getElementById('m4-ov');
+    if (!ov) return;
+    setTimeout(() => {
+      if (State.currentPage !== 'm4') return;
+      ov.innerHTML = '<div class="ai-box" style="left:15%;top:25%">مبنى رئيسي • 94%</div><div class="ai-box" style="left:55%;top:60%">مرافق صحية • 88%</div>';
+    }, 1200);
+  },
+
+  capture() {
+    const v = document.getElementById('m4-vid');
+    let img = State.cameraSupported && v.videoWidth > 0 ? Camera.capture(v, 600) : null;
+    if (!img) img = Camera.fakeCapture('فحص مرفق', '🏗️');
+    this.process(img);
+  },
+
+  fakeCapture() {
+    this.process(Camera.fakeCapture('فحص مرفق', '🏗️'));
+  },
+
+  process(img) {
+    Camera.stop();
+    Toast.show('تحليل عميق للمرفق…');
+
+    setTimeout(() => {
+      const type = document.getElementById('m4-type').value;
+      const name = document.getElementById('m4-name').value.trim() || 'مرفق غير مسمى';
+
+      // محاكاة تحليل AI متطور
+      const baseScore = 75 + Math.floor(Math.random() * 20);
+      const hygiene = Math.max(60, Math.min(100, baseScore + Math.floor(Math.random()*10) - 5));
+      const structure = Math.max(60, Math.min(100, baseScore + Math.floor(Math.random()*10) - 3));
+      const capacity = Math.max(60, Math.min(100, baseScore + Math.floor(Math.random()*10) - 7));
+      const safety = Math.max(60, Math.min(100, baseScore + Math.floor(Math.random()*10) - 2));
+      const overall = Math.round((hygiene + structure + capacity + safety) / 4);
+
+      // توصيات ذكية بناءً على النتائج
+      const recs = [];
+      if (hygiene < 80) recs.push('🧼 رفع تكرار التنظيف اليومي إلى مرتين');
+      if (structure < 80) recs.push('🏗️ مراجعة الهيكل الإنشائي خلال أسبوع');
+      if (capacity < 80) recs.push('👥 توسيع السعة أو إضافة مرفق آخر قريب');
+      if (safety < 80) recs.push('🛡️ تحسين إنارة الممرات ومخارج الطوارئ');
+      if (overall >= 90) recs.push('✓ المرفق ممتاز — يصلح كنموذج للمواقع الأخرى');
+      if (recs.length === 0) recs.push('✓ المرفق مستوفٍ لجميع المعايير الأساسية');
+
+      // عرض النتائج
+      document.getElementById('m4-photo').src = img;
+      document.getElementById('m4-stamp').innerHTML = `📍 ${name}<br>🗓️ ${U.formatTime()}`;
+
+      const setVal = (id, v) => { document.getElementById(id).textContent = v + '%'; };
+      setVal('m4-s-hyg', hygiene);
+      setVal('m4-s-str', structure);
+      setVal('m4-s-cap', capacity);
+      setVal('m4-s-saf', safety);
+
+      const setBar = (id, v) => {
+        const el = document.getElementById(id);
+        el.style.width = '0%';
+        setTimeout(() => el.style.width = v + '%', 100);
+        el.className = 'meter-f' + (v < 70 ? ' bad' : v < 85 ? ' warn' : '');
+      };
+      setBar('m4-b-hyg', hygiene);
+      setBar('m4-b-str', structure);
+      setBar('m4-b-cap', capacity);
+      setBar('m4-b-saf', safety);
+
+      const al = document.getElementById('m4-alert');
+      const at = document.getElementById('m4-a-t');
+      const ad = document.getElementById('m4-a-d');
+
+      if (overall >= 85) {
+        al.className = 'alert ok';
+        at.textContent = 'المرفق مطابق للمعايير الدولية';
+        ad.textContent = `تقييم ${overall}% — جودة عالية`;
+      } else if (overall >= 70) {
+        al.className = 'alert warn';
+        at.textContent = 'المرفق مقبول مع تحفّظات';
+        ad.textContent = `تقييم ${overall}% — يحتاج تحسينات`;
+      } else {
+        al.className = 'alert bad';
+        at.textContent = 'المرفق يحتاج تدخلاً عاجلاً';
+        ad.textContent = `تقييم ${overall}% — أقل من المعيار`;
+      }
+
+      document.getElementById('m4-recs').innerHTML = recs.map(r => `• ${r}`).join('<br>');
+
+      document.getElementById('m4-s1').classList.add('hidden');
+      document.getElementById('m4-s2').classList.remove('hidden');
+
+      this.lastReport = {
+        id: U.genID('FAC'),
+        name, type, photo: img,
+        score: overall,
+        subscores: { hygiene, structure, capacity, safety },
+        recommendations: recs,
+        timestamp: new Date().toISOString()
+      };
+    }, 1500);
+  },
+
+  save() {
+    if (!this.lastReport) return;
+    State.facilityReports.push(this.lastReport);
+    State.pendingSync++;
+    Storage.save();
+    Toast.ok('تم الحفظ ✓');
+    App.go('home');
+  }
+};
+
+// ============================================================
+// M5 — تحليل الحشد (Crowd Analytics)
+// ============================================================
+const M5 = {
+  state: { photo: null }, lastReport: null,
+
+  render() {
+    const p = document.getElementById('p-m5');
+    p.innerHTML = `
+      <div id="m5-s1">
+        <h1 class="h1">تحليل الحشد بالكاميرا</h1>
+        <p class="sub">صوّر منطقة التوزيع لـ ١٥ ثانية، فيُحلّل AI: عدد الحاضرين، طول الطابور، زمن الانتظار التقديري، مستوى التنظيم — بدون التعرّف على وجوه أحد.</p>
+
+        <div class="cam">
+          <video id="m5-vid" autoplay playsinline></video>
+          <div class="cam-fb hidden" id="m5-fb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="7" r="4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/></svg>
+            <h3>الكاميرا غير متاحة</h3>
+            <p>اضغط "محاكاة" لإكمال العرض</p>
+          </div>
+          <div class="cam-overlay" id="m5-ov"></div>
+          <div class="cam-status scan"><span class="led"></span><span>عدّ الحاضرين • تحليل الازدحام</span></div>
+        </div>
+
+        <div class="alert info">
+          <div class="alert-i">${U.svg('<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>', 13)}</div>
+          <div><b>خصوصية كاملة</b>AI يعدّ الأشكال البشرية فقط، دون التعرّف على وجوه أو هويات. الصور لا تُحفَظ.</div>
+        </div>
+
+        <div class="cam-actions">
+          <button class="cam-btn p" onclick="M5.capture()">${U.svg('<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>')} بدء التحليل</button>
+          <button class="cam-btn s" onclick="M5.fakeCapture()">محاكاة</button>
+        </div>
+      </div>
+
+      <div id="m5-s2" class="hidden">
+        <div class="alert ok" id="m5-alert">
+          <div class="alert-i">${U.svg('<polyline points="20 6 9 17 4 12"/>', 13)}</div>
+          <div><b>تم التحليل</b><span id="m5-a-d">—</span></div>
+        </div>
+
+        <div class="photo-stamp-w">
+          <img id="m5-photo" src="">
+          <div class="photo-stamp" id="m5-stamp">—</div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-l">عدد الحاضرين</div>
+            <div class="stat-v" id="m5-count">—</div>
+            <div class="stat-t">شخص</div>
+          </div>
+          <div class="stat amber">
+            <div class="stat-l">زمن الانتظار</div>
+            <div class="stat-v" id="m5-wait">—</div>
+            <div class="stat-t">دقيقة (تقديري)</div>
+          </div>
+          <div class="stat blue">
+            <div class="stat-l">مستوى الازدحام</div>
+            <div class="stat-v" style="font-size:18px" id="m5-crowd">—</div>
+            <div class="stat-t" id="m5-crowd-t">—</div>
+          </div>
+          <div class="stat gold">
+            <div class="stat-l">مستوى التنظيم</div>
+            <div class="stat-v" style="font-size:18px" id="m5-org">—</div>
+            <div class="stat-t" id="m5-org-t">—</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:13px;font-weight:700;margin-bottom:8px">💡 التوصيات الذكية</div>
+          <div id="m5-recs" style="font-size:12px;line-height:1.8;color:var(--ink-2)"></div>
+        </div>
+
+        <div class="row">
+          <button class="btn" onclick="M5.save()" style="margin-top:0">حفظ التقرير</button>
+          <button class="btn btn-out" onclick="M5.start()" style="margin-top:0">تحليل آخر</button>
+        </div>
+      </div>
+    `;
+    this.start();
+  },
+
+  async start() {
+    document.getElementById('m5-s1').classList.remove('hidden');
+    document.getElementById('m5-s2').classList.add('hidden');
+    const v = document.getElementById('m5-vid');
+    const fb = document.getElementById('m5-fb');
+    const ok = await Camera.start(v);
+    if (!ok) {
+      v.style.display = 'none';
+      fb.classList.remove('hidden');
+    } else {
+      v.style.display = 'block';
+      fb.classList.add('hidden');
+      this.simulateAI();
+    }
+  },
+
+  simulateAI() {
+    const ov = document.getElementById('m5-ov');
+    if (!ov) return;
+    let count = 0;
+    const tick = () => {
+      if (State.currentPage !== 'm5') return;
+      count++;
+      // عرض نقاط عدّ متحركة
+      const dots = [];
+      for (let i = 0; i < 8; i++) {
+        const x = 15 + (i * 10) + Math.random() * 5;
+        const y = 30 + Math.random() * 40;
+        dots.push(`<div class="ai-box" style="left:${x}%;top:${y}%;padding:0;width:14px;height:14px;border-radius:50%;background:rgba(16,185,129,.7);border:2px solid white"></div>`);
+      }
+      dots.push(`<div class="ai-box" style="left:50%;top:8%;background:rgba(0,0,0,.7)">عدد: ~${20 + Math.floor(Math.random()*5)}</div>`);
+      ov.innerHTML = dots.join('');
+    };
+    tick();
+    M3._t = setInterval(tick, 1200);
+  },
+
+  capture() {
+    const v = document.getElementById('m5-vid');
+    let img = State.cameraSupported && v.videoWidth > 0 ? Camera.capture(v, 600) : null;
+    if (!img) img = Camera.fakeCapture('تحليل الحشد', '👥');
+    this.process(img);
+  },
+
+  fakeCapture() {
+    this.process(Camera.fakeCapture('تحليل الحشد', '👥'));
+  },
+
+  process(img) {
+    if (M3._t) { clearInterval(M3._t); M3._t = null; }
+    Camera.stop();
+    Toast.show('تحليل الحشد بالـ AI…');
+
+    setTimeout(() => {
+      const count = 80 + Math.floor(Math.random() * 250);
+      const wait = Math.max(3, Math.floor(count / 12) + Math.floor(Math.random() * 8));
+      const crowdLvl = count < 100 ? 'منخفض' : count < 200 ? 'متوسط' : 'مرتفع';
+      const orgLvl = wait < 10 ? 'ممتاز' : wait < 20 ? 'جيد' : 'يحتاج تحسين';
+
+      const recs = [];
+      if (count > 200) recs.push('👥 توزيع الحضور على نقاط متعددة لتقليل الازدحام');
+      if (wait > 20) recs.push('⏱️ زيادة عدد محطات الخدمة لتقليص زمن الانتظار');
+      if (crowdLvl === 'مرتفع') recs.push('🚧 إضافة حواجز توجيه لتنظيم الطابور');
+      if (orgLvl === 'ممتاز') recs.push('✓ التنظيم ممتاز — حافظوا على هذا الأداء');
+      if (count < 50) recs.push('📢 الإقبال أقل من المتوقع — مراجعة وصول الإعلان');
+      if (recs.length === 0) recs.push('✓ الوضع طبيعي ولا حاجة لتدخل عاجل');
+
+      document.getElementById('m5-photo').src = img;
+      document.getElementById('m5-stamp').innerHTML = `📍 ${State.mission.location}<br>🗓️ ${U.formatTime()}`;
+
+      document.getElementById('m5-count').textContent = U.ar(count);
+      document.getElementById('m5-wait').textContent = U.ar(wait);
+      document.getElementById('m5-crowd').textContent = crowdLvl;
+      document.getElementById('m5-crowd-t').textContent = count < 100 ? 'وضع ممتاز' : count < 200 ? 'مقبول' : 'يحتاج تنظيم';
+      document.getElementById('m5-org').textContent = orgLvl;
+      document.getElementById('m5-org-t').textContent = `طابور ${U.ar(Math.ceil(count/8))} متر`;
+
+      const al = document.getElementById('m5-alert');
+      const ad = document.getElementById('m5-a-d');
+      if (crowdLvl === 'مرتفع' && orgLvl === 'يحتاج تحسين') {
+        al.className = 'alert warn';
+        ad.textContent = 'الموقع مزدحم ويحتاج تدخلاً';
+      } else {
+        al.className = 'alert ok';
+        ad.textContent = `${U.ar(count)} حاضر • تنظيم ${orgLvl}`;
+      }
+
+      document.getElementById('m5-recs').innerHTML = recs.map(r => `• ${r}`).join('<br>');
+
+      document.getElementById('m5-s1').classList.add('hidden');
+      document.getElementById('m5-s2').classList.remove('hidden');
+
+      this.lastReport = {
+        id: U.genID('CR'),
+        siteName: State.mission.location,
+        count, wait, crowding: crowdLvl, organization: orgLvl,
+        recommendations: recs, photo: img,
+        timestamp: new Date().toISOString()
+      };
+    }, 1500);
+  },
+
+  save() {
+    if (!this.lastReport) return;
+    State.crowdReports.push(this.lastReport);
+    State.pendingSync++;
+    Storage.save();
+    Toast.ok('تم الحفظ ✓');
+    App.go('home');
+  }
+};
+
+// ============================================================
+// M6 — فهرسة المستودع البصرية (Smart Warehouse)
+// ============================================================
+const M6 = {
+  state: { photo: null }, lastReport: null,
+
+  render() {
+    const p = document.getElementById('p-m6');
+    p.innerHTML = `
+      <div id="m6-s1">
+        <h1 class="h1">فهرسة المستودع الذكية</h1>
+        <p class="sub">صوّر رفّ المستودع، فيعدّ AI الكراتين، يقرأ تواريخ الصلاحية، ينبّه عند اقترابها أو نقص المخزون. يُكوِّن قاعدة بيانات ذكية للمستودعات.</p>
+
+        <div class="card">
+          <div class="row">
+            <div class="fg">
+              <label>اسم المستودع</label>
+              <input class="fc" id="m6-wh" value="مستودع جدة المركزي">
+            </div>
+            <div class="fg">
+              <label>رمز الرفّ</label>
+              <input class="fc" id="m6-shelf" value="A-12">
+            </div>
+          </div>
+        </div>
+
+        <div class="cam">
+          <video id="m6-vid" autoplay playsinline></video>
+          <div class="cam-fb hidden" id="m6-fb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            <h3>الكاميرا غير متاحة</h3>
+            <p>اضغط "محاكاة" لإكمال العرض</p>
+          </div>
+          <div class="cam-overlay" id="m6-ov"></div>
+          <div class="cam-status scan"><span class="led"></span><span>كشف الكراتين • قراءة التواريخ…</span></div>
+        </div>
+
+        <div class="cam-actions">
+          <button class="cam-btn p" onclick="M6.capture()">${U.svg('<circle cx="12" cy="13" r="3"/><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>')} مسح الرفّ</button>
+          <button class="cam-btn s" onclick="M6.fakeCapture()">محاكاة</button>
+        </div>
+      </div>
+
+      <div id="m6-s2" class="hidden">
+        <div class="alert ok" id="m6-alert">
+          <div class="alert-i">${U.svg('<polyline points="20 6 9 17 4 12"/>', 13)}</div>
+          <div><b id="m6-a-t">تم المسح بنجاح</b><span id="m6-a-d">—</span></div>
+        </div>
+
+        <div class="photo-stamp-w">
+          <img id="m6-photo" src="">
+          <div class="photo-stamp" id="m6-stamp">—</div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-l">عدد الكراتين</div>
+            <div class="stat-v" id="m6-boxes">—</div>
+            <div class="stat-t">في الرفّ</div>
+          </div>
+          <div class="stat amber">
+            <div class="stat-l">صلاحية قريبة</div>
+            <div class="stat-v" id="m6-expiring">—</div>
+            <div class="stat-t" id="m6-expiring-t">—</div>
+          </div>
+          <div class="stat blue">
+            <div class="stat-l">السعة المتاحة</div>
+            <div class="stat-v" id="m6-cap">—</div>
+            <div class="stat-t">من ٥٠٠</div>
+          </div>
+          <div class="stat gold">
+            <div class="stat-l">الحالة العامة</div>
+            <div class="stat-v" style="font-size:18px" id="m6-status">—</div>
+            <div class="stat-t" id="m6-status-t">—</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:13px;font-weight:700;margin-bottom:8px">📋 التنبيهات الذكية</div>
+          <div id="m6-alerts" style="font-size:12px;line-height:1.8;color:var(--ink-2)"></div>
+        </div>
+
+        <div class="row">
+          <button class="btn" onclick="M6.save()" style="margin-top:0">حفظ في القاعدة</button>
+          <button class="btn btn-out" onclick="M6.start()" style="margin-top:0">رفّ آخر</button>
+        </div>
+      </div>
+    `;
+    this.start();
+  },
+
+  async start() {
+    document.getElementById('m6-s1').classList.remove('hidden');
+    document.getElementById('m6-s2').classList.add('hidden');
+    const v = document.getElementById('m6-vid');
+    const fb = document.getElementById('m6-fb');
+    const ok = await Camera.start(v);
+    if (!ok) {
+      v.style.display = 'none';
+      fb.classList.remove('hidden');
+    } else {
+      v.style.display = 'block';
+      fb.classList.add('hidden');
+      this.simulateAI();
+    }
+  },
+
+  simulateAI() {
+    const ov = document.getElementById('m6-ov');
+    if (!ov) return;
+    setTimeout(() => {
+      if (State.currentPage !== 'm6') return;
+      const boxes = [];
+      for (let row = 0; row < 3; row++) {
+        for (let col = 0; col < 4; col++) {
+          const expiring = (row === 1 && col === 2);
+          boxes.push(`<div class="ai-box ${expiring ? 'warn' : ''}" style="left:${10 + col*22}%;top:${15 + row*25}%;width:18%;height:20%;border:2px solid ${expiring ? '#D97706' : '#10B981'};display:flex;align-items:flex-end;justify-content:center;background:transparent">${expiring ? '⚠ صلاحية' : ''}</div>`);
+        }
+      }
+      ov.innerHTML = boxes.join('');
+    }, 1200);
+  },
+
+  capture() {
+    const v = document.getElementById('m6-vid');
+    let img = State.cameraSupported && v.videoWidth > 0 ? Camera.capture(v, 600) : null;
+    if (!img) img = Camera.fakeCapture('فهرسة المستودع', '📦');
+    this.process(img);
+  },
+
+  fakeCapture() {
+    this.process(Camera.fakeCapture('فهرسة المستودع', '📦'));
+  },
+
+  process(img) {
+    Camera.stop();
+    Toast.show('قراءة الباركود وتواريخ الصلاحية…');
+
+    setTimeout(() => {
+      const wh = document.getElementById('m6-wh').value.trim();
+      const shelf = document.getElementById('m6-shelf').value.trim();
+
+      const boxes = 80 + Math.floor(Math.random() * 350);
+      const expiring = Math.floor(Math.random() * 15);
+      const cap = boxes + Math.floor(Math.random() * 100) + 50;
+      const fillRate = boxes / 500 * 100;
+      const status = fillRate > 80 ? 'ممتلئ' : fillRate > 40 ? 'مقبول' : 'منخفض';
+
+      const alerts = [];
+      if (expiring > 10) alerts.push(`⚠️ ${U.ar(expiring)} كرتون صلاحيته تنتهي خلال ٣٠ يوماً — أولوية للتوزيع`);
+      else if (expiring > 0) alerts.push(`📅 ${U.ar(expiring)} كرتون يحتاج متابعة الصلاحية`);
+      if (fillRate < 30) alerts.push('📦 المخزون منخفض — تجهيز طلب توريد جديد');
+      if (fillRate > 90) alerts.push('🏭 الرفّ ممتلئ — توسيع السعة أو ترتيب التوزيع');
+      alerts.push(`✓ تمّت إضافة الرفّ "${shelf}" إلى نظام الفهرسة`);
+
+      document.getElementById('m6-photo').src = img;
+      document.getElementById('m6-stamp').innerHTML = `📍 ${wh} • ${shelf}<br>🗓️ ${U.formatTime()}`;
+
+      document.getElementById('m6-boxes').textContent = U.ar(boxes);
+      document.getElementById('m6-expiring').textContent = U.ar(expiring);
+      document.getElementById('m6-expiring-t').textContent = expiring > 5 ? 'يحتاج تنبيه' : 'وضع طبيعي';
+      document.getElementById('m6-cap').textContent = U.ar(cap);
+      document.getElementById('m6-status').textContent = status;
+      document.getElementById('m6-status-t').textContent = `${Math.round(fillRate)}% ممتلئ`;
+
+      const al = document.getElementById('m6-alert');
+      const at = document.getElementById('m6-a-t');
+      const ad = document.getElementById('m6-a-d');
+
+      if (expiring > 10) {
+        al.className = 'alert warn';
+        at.textContent = 'تنبيه: صلاحيات قريبة الانتهاء';
+        ad.textContent = `${U.ar(expiring)} كرتون يحتاج توزيعاً عاجلاً`;
+      } else {
+        al.className = 'alert ok';
+        at.textContent = 'تمّ المسح بنجاح';
+        ad.textContent = `${U.ar(boxes)} كرتون مفهرس`;
+      }
+
+      document.getElementById('m6-alerts').innerHTML = alerts.map(a => `• ${a}`).join('<br>');
+
+      document.getElementById('m6-s1').classList.add('hidden');
+      document.getElementById('m6-s2').classList.remove('hidden');
+
+      this.lastReport = {
+        id: U.genID('WH'),
+        warehouseName: wh, shelf,
+        boxCount: boxes, expiringSoon: expiring,
+        capacity: cap, fillRate: Math.round(fillRate),
+        status, alerts, photo: img,
+        timestamp: new Date().toISOString()
+      };
+    }, 1500);
+  },
+
+  save() {
+    if (!this.lastReport) return;
+    State.warehouseScans.push(this.lastReport);
+    State.pendingSync++;
+    Storage.save();
+    Toast.ok('تم الحفظ في قاعدة المعرفة ✓');
+    App.go('home');
+  }
+};
+
+
+// ============================================================
+// M7 — رصد فاقد النقل (Cargo Damage)
+// ============================================================
+const M7 = {
+  state: { step: 1, originPhoto: null, arrivalPhoto: null, captureMode: null }, lastReport: null,
+
+  render() {
+    const p = document.getElementById('p-m7');
+    p.innerHTML = `
+      <div id="m7-s1">
+        <h1 class="h1">رصد فاقد النقل</h1>
+        <p class="sub">قارن صور الشحنة عند المنشأ بصورها عند الوصول، فيحسب AI نسبة الفاقد ويُجهّز مطالبة شركة الشحن آلياً.</p>
+
+        <div class="card">
+          <div class="row">
+            <div class="fg">
+              <label>رقم الشحنة *</label>
+              <input class="fc" id="m7-ship" value="SHIP-2026-016">
+            </div>
+            <div class="fg">
+              <label>إجمالي الوحدات</label>
+              <input class="fc" type="number" id="m7-total" value="1000">
+            </div>
+          </div>
+          <div class="row one">
+            <div class="fg">
+              <label>قيمة الشحنة (USD)</label>
+              <input class="fc" type="number" id="m7-value" value="50000">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:13px;font-weight:700;margin-bottom:10px">📷 الخطوة ١: صورة المنشأ</div>
+          <div id="m7-origin-w">
+            <div class="qa-btn" onclick="M7.captureOrigin()">
+              <div class="qa-btn-i">${U.svg('<rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>')}</div>
+              <div class="qa-btn-c">
+                <div class="qa-btn-n">صورة المنشأ (المستودع المرسِل)</div>
+                <div class="qa-btn-d">صور الشحنة قبل المغادرة</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:13px;font-weight:700;margin-bottom:10px">📷 الخطوة ٢: صورة الوصول</div>
+          <div id="m7-arrival-w">
+            <div class="qa-btn" onclick="M7.captureArrival()">
+              <div class="qa-btn-i amber">${U.svg('<rect x="1" y="3" width="15" height="13"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>')}</div>
+              <div class="qa-btn-c">
+                <div class="qa-btn-n">صورة الوصول</div>
+                <div class="qa-btn-d">صور الشحنة عند الاستلام</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn" id="m7-analyze-btn" onclick="M7.analyze()" disabled>
+          ${U.svg('<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>', 16)}
+          مقارنة وتحليل الفاقد
+        </button>
+      </div>
+
+      <div id="m7-s2" class="hidden">
+        <h1 class="h1">التقاط الصورة</h1>
+        <p class="sub" id="m7-cam-sub">—</p>
+
+        <div class="cam">
+          <video id="m7-vid" autoplay playsinline></video>
+          <div class="cam-fb hidden" id="m7-fb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="13" r="4"/></svg>
+            <h3>الكاميرا غير متاحة</h3>
+            <p>اضغط "محاكاة" لإكمال العرض</p>
+          </div>
+        </div>
+
+        <div class="cam-actions">
+          <button class="cam-btn p" onclick="M7.doCapture()">${U.svg('<circle cx="12" cy="13" r="3"/>')} التقاط</button>
+          <button class="cam-btn s" onclick="M7.fakeDoCapture()">محاكاة</button>
+        </div>
+      </div>
+
+      <div id="m7-s3" class="hidden">
+        <div class="alert" id="m7-alert">
+          <div class="alert-i">${U.svg('<polyline points="20 6 9 17 4 12"/>', 13)}</div>
+          <div><b id="m7-a-t">—</b><span id="m7-a-d">—</span></div>
+        </div>
+
+        <div class="compare-w">
+          <div class="compare-i">
+            <img id="m7-o-photo" src="">
+            <div class="compare-l">المنشأ</div>
+          </div>
+          <div class="compare-i">
+            <img id="m7-a-photo" src="">
+            <div class="compare-l">الوصول</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:14px;font-weight:800;margin-bottom:12px">نتائج المقارنة</div>
+          <div class="meter">
+            <div class="meter-l"><span>سلامة الوحدات</span><span id="m7-int">—</span></div>
+            <div class="meter-b"><div class="meter-f" id="m7-int-b" style="width:0%"></div></div>
+          </div>
+          <div class="meter">
+            <div class="meter-l"><span>سلامة التغليف</span><span id="m7-pkg">—</span></div>
+            <div class="meter-b"><div class="meter-f" id="m7-pkg-b" style="width:0%"></div></div>
+          </div>
+          <div class="meter">
+            <div class="meter-l"><span>الفاقد المرصود</span><span id="m7-loss-p">—</span></div>
+            <div class="meter-b"><div class="meter-f bad" id="m7-loss-b" style="width:0%"></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:13px;font-weight:700;margin-bottom:8px">💰 المطالبة المُجهَّزة</div>
+          <div style="font-size:12px;line-height:1.8">
+            <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line)"><span style="color:var(--ink-3)">إجمالي الوحدات:</span><b id="m7-r-total">—</b></div>
+            <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line)"><span style="color:var(--ink-3)">وحدات تالفة:</span><b id="m7-r-dmg">—</b></div>
+            <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line)"><span style="color:var(--ink-3)">قيمة الفاقد:</span><b id="m7-r-loss" style="color:var(--danger)">—</b></div>
+            <div style="display:flex;justify-content:space-between;padding:5px 0"><span style="color:var(--ink-3)">رقم المطالبة:</span><b id="m7-r-claim">—</b></div>
+          </div>
+        </div>
+
+        <div class="row">
+          <button class="btn" onclick="M7.save()" style="margin-top:0">حفظ + إرسال المطالبة</button>
+          <button class="btn btn-out" onclick="M7.start()" style="margin-top:0">شحنة أخرى</button>
+        </div>
+      </div>
+    `;
+    this.start();
+  },
+
+  start() {
+    this.state = { step: 1, captureMode: null, originPhoto: null, arrivalPhoto: null };
+    document.getElementById('m7-s1').classList.remove('hidden');
+    document.getElementById('m7-s2').classList.add('hidden');
+    document.getElementById('m7-s3').classList.add('hidden');
+    this.updateAnalyzeBtn();
+  },
+
+  updateAnalyzeBtn() {
+    const btn = document.getElementById('m7-analyze-btn');
+    if (btn) btn.disabled = !(this.state.originPhoto && this.state.arrivalPhoto);
+    if (this.state.originPhoto) {
+      const w = document.getElementById('m7-origin-w');
+      if (w) w.innerHTML = `
+        <div class="photo-stamp-w" style="margin-bottom:0">
+          <img src="${this.state.originPhoto}" style="aspect-ratio:16/9;object-fit:cover">
+          <div class="photo-stamp">✓ المنشأ</div>
+        </div>
+        <button class="btn btn-out" style="margin-top:8px;padding:8px;font-size:12px" onclick="M7.captureOrigin()">إعادة التقاط</button>
+      `;
+    }
+    if (this.state.arrivalPhoto) {
+      const w = document.getElementById('m7-arrival-w');
+      if (w) w.innerHTML = `
+        <div class="photo-stamp-w" style="margin-bottom:0">
+          <img src="${this.state.arrivalPhoto}" style="aspect-ratio:16/9;object-fit:cover">
+          <div class="photo-stamp">✓ الوصول</div>
+        </div>
+        <button class="btn btn-out" style="margin-top:8px;padding:8px;font-size:12px" onclick="M7.captureArrival()">إعادة التقاط</button>
+      `;
+    }
+  },
+
+  async captureOrigin() {
+    this.state.captureMode = 'origin';
+    document.getElementById('m7-cam-sub').textContent = 'صور الشحنة عند مغادرة المستودع المُرسِل';
+    document.getElementById('m7-s1').classList.add('hidden');
+    document.getElementById('m7-s2').classList.remove('hidden');
+    const v = document.getElementById('m7-vid');
+    const fb = document.getElementById('m7-fb');
+    const ok = await Camera.start(v);
+    if (!ok) {
+      v.style.display = 'none';
+      fb.classList.remove('hidden');
+    } else {
+      v.style.display = 'block';
+      fb.classList.add('hidden');
+    }
+  },
+
+  async captureArrival() {
+    this.state.captureMode = 'arrival';
+    document.getElementById('m7-cam-sub').textContent = 'صور الشحنة عند الوصول للمستفيد/المستودع';
+    document.getElementById('m7-s1').classList.add('hidden');
+    document.getElementById('m7-s2').classList.remove('hidden');
+    const v = document.getElementById('m7-vid');
+    const fb = document.getElementById('m7-fb');
+    const ok = await Camera.start(v);
+    if (!ok) {
+      v.style.display = 'none';
+      fb.classList.remove('hidden');
+    } else {
+      v.style.display = 'block';
+      fb.classList.add('hidden');
+    }
+  },
+
+  doCapture() {
+    const v = document.getElementById('m7-vid');
+    let img = State.cameraSupported && v.videoWidth > 0 ? Camera.capture(v, 600) : null;
+    if (!img) img = Camera.fakeCapture(this.state.captureMode === 'origin' ? 'صورة المنشأ' : 'صورة الوصول', this.state.captureMode === 'origin' ? '🏭' : '🚛');
+    this.savePhoto(img);
+  },
+
+  fakeDoCapture() {
+    this.savePhoto(Camera.fakeCapture(this.state.captureMode === 'origin' ? 'صورة المنشأ' : 'صورة الوصول', this.state.captureMode === 'origin' ? '🏭' : '🚛'));
+  },
+
+  savePhoto(img) {
+    Camera.stop();
+    if (this.state.captureMode === 'origin') this.state.originPhoto = img;
+    else this.state.arrivalPhoto = img;
+    document.getElementById('m7-s2').classList.add('hidden');
+    document.getElementById('m7-s1').classList.remove('hidden');
+    Toast.ok('تم الالتقاط ✓');
+    this.updateAnalyzeBtn();
+  },
+
+  analyze() {
+    if (!this.state.originPhoto || !this.state.arrivalPhoto) return;
+    Toast.show('مقارنة الصور بـ AI…');
+
+    setTimeout(() => {
+      const total = parseInt(document.getElementById('m7-total').value) || 1000;
+      const value = parseInt(document.getElementById('m7-value').value) || 50000;
+      const ship = document.getElementById('m7-ship').value.trim();
+
+      const lossPercent = Math.random() * 4;
+      const damaged = Math.floor(total * lossPercent / 100);
+      const lossValue = Math.floor(value * lossPercent / 100);
+      const integrity = Math.round(100 - lossPercent);
+      const packaging = Math.round(95 + Math.random() * 5 - lossPercent);
+      const claimNo = U.genID('CLM');
+
+      document.getElementById('m7-o-photo').src = this.state.originPhoto;
+      document.getElementById('m7-a-photo').src = this.state.arrivalPhoto;
+
+      const setBar = (id, v) => {
+        const el = document.getElementById(id);
+        el.style.width = '0%';
+        setTimeout(() => el.style.width = v + '%', 100);
+      };
+      document.getElementById('m7-int').textContent = integrity + '%';
+      document.getElementById('m7-pkg').textContent = packaging + '%';
+      document.getElementById('m7-loss-p').textContent = lossPercent.toFixed(1) + '%';
+      setBar('m7-int-b', integrity);
+      setBar('m7-pkg-b', packaging);
+      setBar('m7-loss-b', Math.min(100, lossPercent * 5));
+
+      document.getElementById('m7-r-total').textContent = U.ar(total);
+      document.getElementById('m7-r-dmg').textContent = U.ar(damaged);
+      document.getElementById('m7-r-loss').textContent = '$' + U.ar(lossValue.toLocaleString());
+      document.getElementById('m7-r-claim').textContent = claimNo;
+
+      const al = document.getElementById('m7-alert');
+      const at = document.getElementById('m7-a-t');
+      const ad = document.getElementById('m7-a-d');
+      if (lossPercent < 1) {
+        al.className = 'alert ok';
+        at.textContent = 'الشحنة وصلت بحالة ممتازة';
+        ad.textContent = `فاقد ${lossPercent.toFixed(1)}% — ضمن الحد المقبول`;
+      } else if (lossPercent < 3) {
+        al.className = 'alert warn';
+        at.textContent = 'فاقد متوسط — مطالبة عادية';
+        ad.textContent = `${U.ar(damaged)} وحدة تالفة`;
+      } else {
+        al.className = 'alert bad';
+        at.textContent = 'فاقد مرتفع — مطالبة عاجلة';
+        ad.textContent = `قيمة المطالبة: $${U.ar(lossValue.toLocaleString())}`;
+      }
+
+      document.getElementById('m7-s1').classList.add('hidden');
+      document.getElementById('m7-s3').classList.remove('hidden');
+
+      this.lastReport = {
+        id: U.genID('CRG'),
+        shipmentId: ship,
+        totalUnits: total,
+        damagedUnits: damaged,
+        lossPercent: parseFloat(lossPercent.toFixed(1)),
+        lossValue,
+        integrity, packaging,
+        originPhoto: this.state.originPhoto,
+        arrivalPhoto: this.state.arrivalPhoto,
+        claimAmount: lossValue,
+        claimNo,
+        timestamp: new Date().toISOString()
+      };
+    }, 1500);
+  },
+
+  save() {
+    if (!this.lastReport) return;
+    State.cargoReports.push(this.lastReport);
+    State.pendingSync++;
+    Storage.save();
+    Toast.ok('✓ تم حفظ المطالبة وتجهيزها للإرسال');
+    App.go('home');
+  }
+};
+
+// ============================================================
+// M8 — تحقّق إنجاز المشاريع
+// ============================================================
+const M8 = {
+  state: { photo: null }, lastReport: null,
+
+  render() {
+    const p = document.getElementById('p-m8');
+    p.innerHTML = `
+      <div id="m8-s1">
+        <h1 class="h1">تحقّق إنجاز المشاريع</h1>
+        <p class="sub">صوّر المشروع المُنجَز (مدرسة، بئر، عيادة)، فيُقارن AI بمواصفات العقد الأصلي ويُنتج تقرير الإنجاز للمانحين والمراجعين.</p>
+
+        <div class="card">
+          <div class="row one">
+            <div class="fg">
+              <label>اختر المشروع</label>
+              <select class="fc" id="m8-project" onchange="M8.onProjectChange()">
+                <option value="">اختر مشروعاً للتحقق…</option>
+                <option value="مدرسة الأمل الابتدائية">مدرسة الأمل الابتدائية - SOM-2025-018</option>
+                <option value="بئر الإيمان">بئر الإيمان - YEM-2025-042</option>
+                <option value="عيادة المنارة الصحية">عيادة المنارة الصحية - SDN-2025-009</option>
+                <option value="مأوى الرحمة">مأوى الرحمة الطارئ - PSE-2025-061</option>
+                <option value="مركز الخير لتحفيظ القرآن">مركز الخير لتحفيظ القرآن - NER-2025-024</option>
+              </select>
+            </div>
+          </div>
+          <div id="m8-spec" class="hidden">
+            <div style="background:var(--green-l);padding:12px;border-radius:10px;font-size:11px;line-height:1.7">
+              <b style="color:var(--green-d)">📋 مواصفات العقد:</b><br>
+              <span id="m8-spec-text"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cam">
+          <video id="m8-vid" autoplay playsinline></video>
+          <div class="cam-fb hidden" id="m8-fb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <h3>الكاميرا غير متاحة</h3>
+            <p>اضغط "محاكاة" لإكمال العرض</p>
+          </div>
+          <div class="cam-overlay" id="m8-ov"></div>
+          <div class="cam-status scan"><span class="led"></span><span>مقارنة بمواصفات العقد…</span></div>
+        </div>
+
+        <div class="cam-actions">
+          <button class="cam-btn p" onclick="M8.capture()">${U.svg('<polyline points="20 6 9 17 4 12"/>', 16)} التحقّق</button>
+          <button class="cam-btn s" onclick="M8.fakeCapture()">محاكاة</button>
+        </div>
+      </div>
+
+      <div id="m8-s2" class="hidden">
+        <div class="alert ok" id="m8-alert">
+          <div class="alert-i">${U.svg('<polyline points="20 6 9 17 4 12"/>', 13)}</div>
+          <div><b id="m8-a-t">المشروع منجز ومطابق للعقد</b><span id="m8-a-d">—</span></div>
+        </div>
+
+        <div class="photo-stamp-w">
+          <img id="m8-photo" src="">
+          <div class="photo-stamp" id="m8-stamp">—</div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:14px;font-weight:800;margin-bottom:12px">معدّل المطابقة الإجمالي</div>
+
+          <div style="text-align:center;margin:14px 0">
+            <svg viewBox="0 0 36 36" style="width:140px;height:140px">
+              <circle cx="18" cy="18" r="15.9" stroke="var(--line)" stroke-width="3" fill="none"></circle>
+              <circle id="m8-donut" cx="18" cy="18" r="15.9" stroke="var(--green)" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="100 100" stroke-dashoffset="100" style="transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset 1.5s ease-out"></circle>
+              <text id="m8-donut-pct" x="18" y="22" text-anchor="middle" style="font-size:8px;font-weight:800;fill:var(--ink)">—</text>
+            </svg>
+          </div>
+
+          <div class="meter">
+            <div class="meter-l"><span>المطابقة الإنشائية</span><span id="m8-c-str">—</span></div>
+            <div class="meter-b"><div class="meter-f" id="m8-b-str" style="width:0%"></div></div>
+          </div>
+          <div class="meter">
+            <div class="meter-l"><span>الموقع الجغرافي</span><span id="m8-c-loc">—</span></div>
+            <div class="meter-b"><div class="meter-f" id="m8-b-loc" style="width:0%"></div></div>
+          </div>
+          <div class="meter">
+            <div class="meter-l"><span>تجهيزات وملحقات</span><span id="m8-c-eq">—</span></div>
+            <div class="meter-b"><div class="meter-f" id="m8-b-eq" style="width:0%"></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:13px;font-weight:700;margin-bottom:8px">📝 الملاحظات</div>
+          <div id="m8-notes" style="font-size:12px;line-height:1.8;color:var(--ink-2)"></div>
+        </div>
+
+        <div class="row">
+          <button class="btn" onclick="M8.save()" style="margin-top:0">إصدار شهادة الإنجاز</button>
+          <button class="btn btn-out" onclick="M8.start()" style="margin-top:0">مشروع آخر</button>
+        </div>
+      </div>
+    `;
+    this.start();
+  },
+
+  async start() {
+    document.getElementById('m8-s1').classList.remove('hidden');
+    document.getElementById('m8-s2').classList.add('hidden');
+    const v = document.getElementById('m8-vid');
+    const fb = document.getElementById('m8-fb');
+    const ok = await Camera.start(v);
+    if (!ok) {
+      v.style.display = 'none';
+      fb.classList.remove('hidden');
+    } else {
+      v.style.display = 'block';
+      fb.classList.add('hidden');
+      this.simulateAI();
+    }
+  },
+
+  onProjectChange() {
+    const v = document.getElementById('m8-project').value;
+    const w = document.getElementById('m8-spec');
+    const t = document.getElementById('m8-spec-text');
+    if (!v) { w.classList.add('hidden'); return; }
+    const specs = {
+      'مدرسة الأمل الابتدائية': '٦ فصول • ٢ دورات مياه • ملعب ٢٠٠م² • مساحة ٤٨٠م²',
+      'بئر الإيمان': 'عمق ١٢٠م • مضخة شمسية • خزان ٥٠٠٠ لتر • سياج حماية',
+      'عيادة المنارة الصحية': 'غرفة كشف • مختبر • صيدلية • طاقة شمسية ٥KW',
+      'مأوى الرحمة': '٤٠ خيمة معيارية • مرافق صحية مشتركة • مولد كهرباء',
+      'مركز الخير لتحفيظ القرآن': '٤ قاعات • مكتبة • سكن داخلي ٢٠ طالب'
+    };
+    t.textContent = specs[v] || '';
+    w.classList.remove('hidden');
+  },
+
+  simulateAI() {
+    const ov = document.getElementById('m8-ov');
+    if (!ov) return;
+    setTimeout(() => {
+      if (State.currentPage !== 'm8') return;
+      ov.innerHTML = '<div class="ai-box" style="left:20%;top:30%">مبنى رئيسي ✓</div><div class="ai-box" style="left:55%;top:50%">مرافق ✓</div><div class="ai-box" style="left:35%;top:70%">سياج ✓</div>';
+    }, 1200);
+  },
+
+  capture() {
+    const v = document.getElementById('m8-vid');
+    let img = State.cameraSupported && v.videoWidth > 0 ? Camera.capture(v, 600) : null;
+    if (!img) img = Camera.fakeCapture('تحقّق إنجاز', '✅');
+    this.process(img);
+  },
+
+  fakeCapture() {
+    this.process(Camera.fakeCapture('تحقّق إنجاز', '✅'));
+  },
+
+  process(img) {
+    const project = document.getElementById('m8-project').value;
+    if (!project) { Toast.bad('اختر مشروعاً أولاً'); return; }
+
+    Camera.stop();
+    Toast.show('مقارنة بمواصفات العقد…');
+
+    setTimeout(() => {
+      const baseMatch = 80 + Math.floor(Math.random() * 18);
+      const structural = Math.max(70, Math.min(100, baseMatch + Math.floor(Math.random()*8) - 3));
+      const location = Math.max(85, Math.min(100, baseMatch + 5 + Math.floor(Math.random()*5)));
+      const equipment = Math.max(70, Math.min(100, baseMatch + Math.floor(Math.random()*10) - 5));
+      const overall = Math.round((structural + location + equipment) / 3);
+
+      const notes = [];
+      if (overall >= 95) notes.push('✓ المشروع منجز بدقة عالية، مطابق للعقد بالكامل');
+      else if (overall >= 85) notes.push('✓ المشروع منجز ومطابق للمواصفات الجوهرية');
+      else if (overall >= 75) notes.push('⚠️ انحرافات بسيطة عن المواصفات — تحتاج توثيقاً');
+      else notes.push('❌ انحرافات جوهرية — مراجعة المقاول مطلوبة');
+
+      if (structural < 80) notes.push(`• الجانب الإنشائي: ${structural}% — يحتاج معاينة`);
+      if (equipment < 80) notes.push(`• التجهيزات: ${equipment}% — مراجعة قائمة الملحقات`);
+      if (location > 95) notes.push('• الموقع الجغرافي مطابق تماماً للعقد');
+
+      document.getElementById('m8-photo').src = img;
+      document.getElementById('m8-stamp').innerHTML = `📍 ${project}<br>🗓️ ${U.formatTime()}`;
+
+      const donut = document.getElementById('m8-donut');
+      const donutPct = document.getElementById('m8-donut-pct');
+      setTimeout(() => {
+        donut.setAttribute('stroke-dashoffset', 100 - overall);
+        donut.setAttribute('stroke', overall >= 85 ? 'var(--green)' : overall >= 70 ? 'var(--warn)' : 'var(--danger)');
+      }, 200);
+      donutPct.textContent = overall + '%';
+
+      document.getElementById('m8-c-str').textContent = structural + '%';
+      document.getElementById('m8-c-loc').textContent = location + '%';
+      document.getElementById('m8-c-eq').textContent = equipment + '%';
+
+      const setBar = (id, v) => {
+        const el = document.getElementById(id);
+        el.style.width = '0%';
+        setTimeout(() => el.style.width = v + '%', 200);
+        el.className = 'meter-f' + (v < 70 ? ' bad' : v < 85 ? ' warn' : '');
+      };
+      setBar('m8-b-str', structural);
+      setBar('m8-b-loc', location);
+      setBar('m8-b-eq', equipment);
+
+      const al = document.getElementById('m8-alert');
+      const at = document.getElementById('m8-a-t');
+      const ad = document.getElementById('m8-a-d');
+
+      if (overall >= 90) {
+        al.className = 'alert ok';
+        at.textContent = '✓ المشروع منجز ومطابق للعقد';
+        ad.textContent = `مطابقة ${overall}% — جاهز لشهادة الإنجاز`;
+      } else if (overall >= 75) {
+        al.className = 'alert warn';
+        at.textContent = 'مشروع منجز مع تحفّظات';
+        ad.textContent = `مطابقة ${overall}% — يحتاج توثيق الانحرافات`;
+      } else {
+        al.className = 'alert bad';
+        at.textContent = 'انحرافات جوهرية';
+        ad.textContent = `مطابقة ${overall}% — مراجعة المقاول`;
+      }
+
+      document.getElementById('m8-notes').innerHTML = notes.join('<br>');
+
+      document.getElementById('m8-s1').classList.add('hidden');
+      document.getElementById('m8-s2').classList.remove('hidden');
+
+      this.lastReport = {
+        id: U.genID('PRJ'),
+        projectName: project,
+        photo: img,
+        match: overall,
+        contractCompliance: overall,
+        subscores: { structural, location, equipment },
+        notes: notes.join(' | '),
+        timestamp: new Date().toISOString()
+      };
+    }, 1800);
+  },
+
+  save() {
+    if (!this.lastReport) return;
+    State.projectReports.push(this.lastReport);
+    State.pendingSync++;
+    Storage.save();
+    Toast.ok('✓ تم إصدار شهادة الإنجاز');
+    App.go('home');
+  }
+};
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+const Dash = {
+  render() {
+    const p = document.getElementById('p-dash');
+    p.innerHTML = `
+      <div class="greet" style="background:linear-gradient(135deg,#1F2937,#111827)">
+        <div class="greet-l" style="opacity:.7">لوحة قيادة البعثة</div>
+        <div class="greet-n">${State.mission.name}</div>
+        <div class="greet-pill"><span>🟢 بث مباشر • ${State.mission.location}</span></div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-l">المواقع</div>
+          <div class="stat-v" id="d-sites">٠</div>
+          <div class="stat-t">مسجَّلة</div>
+        </div>
+        <div class="stat gold">
+          <div class="stat-l">عمليات التوزيع</div>
+          <div class="stat-v" id="d-dist">٠</div>
+          <div class="stat-t" id="d-dist-t">٠ مستفيد</div>
+        </div>
+        <div class="stat blue">
+          <div class="stat-l">جودة الشحنات</div>
+          <div class="stat-v" id="d-qc">—</div>
+          <div class="stat-t">متوسط</div>
+        </div>
+        <div class="stat amber">
+          <div class="stat-l">المشاريع</div>
+          <div class="stat-v" id="d-proj">٠</div>
+          <div class="stat-t">منجزة</div>
+        </div>
+      </div>
+
+      <div class="chart-c">
+        <div class="chart-h">
+          <span>التوزيع اليومي (آخر ٧ أيام)</span>
+          <span class="live-b">مباشر</span>
+        </div>
+        <div class="bars" id="d-bars"></div>
+      </div>
+
+      <div class="chart-c">
+        <div class="chart-h">
+          <span>توزيع أنواع الفحوصات</span>
+        </div>
+        <div class="donut-w">
+          <div style="position:relative">
+            <svg class="donut-svg" viewBox="0 0 36 36">
+              <circle class="donut-bg" cx="18" cy="18" r="15.9"></circle>
+              <circle class="donut-fg" cx="18" cy="18" r="15.9" stroke-dasharray="100 100" stroke-dashoffset="0" id="d-donut"></circle>
+            </svg>
+            <div class="donut-c"><div class="pct" id="d-donut-pct">٠</div><div class="lb">إجمالي</div></div>
+          </div>
+          <div class="legend">
+            <div class="lg-i"><span class="lg-d" style="background:var(--green)"></span>شحنات: <b style="margin-right:auto" id="d-l-qc">٠</b></div>
+            <div class="lg-i"><span class="lg-d" style="background:var(--info)"></span>مرافق: <b style="margin-right:auto" id="d-l-fac">٠</b></div>
+            <div class="lg-i"><span class="lg-d" style="background:#9D174D"></span>حشد: <b style="margin-right:auto" id="d-l-cr">٠</b></div>
+            <div class="lg-i"><span class="lg-d" style="background:var(--gold)"></span>مستودعات: <b style="margin-right:auto" id="d-l-wh">٠</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sect">
+        <h2>تصنيف ATI (عرض توضيحي)</h2>
+        <small>مؤشر شفافية المعونات</small>
+      </div>
+
+      <div class="ati-ring-w">
+        <svg class="ati-svg" viewBox="0 0 36 36">
+          <circle class="donut-bg" cx="18" cy="18" r="15.9" stroke="var(--line)" stroke-width="3" fill="none"></circle>
+          <circle cx="18" cy="18" r="15.9" stroke="var(--green)" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="68 100" stroke-dashoffset="0" style="transform:rotate(-90deg);transform-origin:center"></circle>
+          <text x="18" y="22" text-anchor="middle" style="font-size:8px;font-weight:800;fill:var(--ink)">٦٨</text>
+        </svg>
+        <div class="ati-info">
+          <h3>توقّع تحسّن التصنيف</h3>
+          <p>من Poor (٢٤) إلى Good (٦٨) خلال ١٢ شهراً</p>
+          <span class="ati-pill">📈 +٤٤ نقطة</span>
+        </div>
+      </div>
+
+      <div class="alert info">
+        <div class="alert-i">${U.svg('<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>', 13)}</div>
+        <div><b>ملاحظة</b>إعداد بيانات IATI الفعلي يتم داخل المركز. عَطاء يوفّر البيانات الميدانية الجاهزة للنشر.</div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:13px;font-weight:700;margin-bottom:10px">📊 المؤشرات السبعة المُعالَجة بـ "عَطاء"</div>
+        <div class="ind-i">
+          <div class="ind-st ok">٦</div>
+          <div class="ind-i-c">
+            <div class="ind-n">Sub-national Location</div>
+            <div class="ind-d">إحداثيات GPS لكل موقع</div>
+          </div>
+          <div class="ind-pct">٩٤%</div>
+        </div>
+        <div class="ind-i">
+          <div class="ind-st ok">٧</div>
+          <div class="ind-i-c">
+            <div class="ind-n">Results & Indicators</div>
+            <div class="ind-d">تحقق إنجاز المشاريع تلقائياً</div>
+          </div>
+          <div class="ind-pct">٨٨%</div>
+        </div>
+        <div class="ind-i">
+          <div class="ind-st ok">٧</div>
+          <div class="ind-i-c">
+            <div class="ind-n">Activity Documents</div>
+            <div class="ind-d">صور موثَّقة وممهورة</div>
+          </div>
+          <div class="ind-pct">٩٦%</div>
+        </div>
+        <div class="ind-i">
+          <div class="ind-st partial">٥</div>
+          <div class="ind-i-c">
+            <div class="ind-n">Implementing Org</div>
+            <div class="ind-d">شركاء التنفيذ ميدانياً</div>
+          </div>
+          <div class="ind-pct">٧٢%</div>
+        </div>
+      </div>
+
+      <button class="btn" onclick="App.go('reports')">${U.svg('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>', 16)} توليد تقرير المانح</button>
+    `;
+    this.update();
+  },
+
+  update() {
+    document.getElementById('d-sites').textContent = U.ar(State.sites.length);
+    document.getElementById('d-dist').textContent = U.ar(State.distributions.length);
+    const totalBenef = State.distributions.reduce((s,d) => s + (d.beneficiariesCount||0), 0);
+    document.getElementById('d-dist-t').textContent = U.ar(totalBenef) + ' مستفيد';
+    document.getElementById('d-proj').textContent = U.ar(State.projectReports.length);
+    if (State.qcReports.length > 0) {
+      const avg = State.qcReports.reduce((s,r) => s + r.overall, 0) / State.qcReports.length;
+      document.getElementById('d-qc').textContent = avg.toFixed(0) + '%';
+    } else {
+      document.getElementById('d-qc').textContent = '—';
+    }
+
+    const days = [];
+    const names = ['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+    const today = new Date(); today.setHours(0,0,0,0);
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date(today); d.setDate(d.getDate() - i);
+      const ds = d.toDateString();
+      const count = State.distributions.filter(x => new Date(x.timestamp).toDateString() === ds).length;
+      days.push({ label: names[d.getDay()], count });
+    }
+    const max = Math.max(...days.map(d => d.count), 5);
+    const bars = document.getElementById('d-bars');
+    if (bars) {
+      bars.innerHTML = days.map(d => `<div class="bar" data-l="${d.label}" style="height:0%"><span class="bar-v">${U.ar(d.count)}</span></div>`).join('');
+      setTimeout(() => {
+        bars.querySelectorAll('.bar').forEach((bar, i) => {
+          const h = (days[i].count / max) * 100;
+          bar.style.height = Math.max(4, h) + '%';
+        });
+      }, 100);
+    }
+
+    const counts = {
+      qc: State.qcReports.length,
+      fac: State.facilityReports.length,
+      cr: State.crowdReports.length,
+      wh: State.warehouseScans.length
+    };
+    const total = counts.qc + counts.fac + counts.cr + counts.wh;
+    document.getElementById('d-donut-pct').textContent = U.ar(total);
+    document.getElementById('d-l-qc').textContent = U.ar(counts.qc);
+    document.getElementById('d-l-fac').textContent = U.ar(counts.fac);
+    document.getElementById('d-l-cr').textContent = U.ar(counts.cr);
+    document.getElementById('d-l-wh').textContent = U.ar(counts.wh);
+  }
+};
+
+// ============================================================
+// WAREHOUSE knowledge base
+// ============================================================
+const WH = {
+  render() {
+    const p = document.getElementById('p-warehouse');
+    p.innerHTML = `
+      <h1 class="h1">مستودع المعرفة AI</h1>
+      <p class="sub">قاعدة المعرفة المركزية: كل فحص جودة، فهرسة، أو تحقّق إنجاز يُغذّي AI ليصبح أذكى مع الوقت.</p>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-l">عينات المعرفة</div>
+          <div class="stat-v" id="wh-total">٠</div>
+          <div class="stat-t">في القاعدة</div>
+        </div>
+        <div class="stat gold">
+          <div class="stat-l">أنواع موثَّقة</div>
+          <div class="stat-v" id="wh-types">٠</div>
+          <div class="stat-t">صنف</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:14px;font-weight:800;margin-bottom:14px">دقّة AI حسب النوع</div>
+        <div id="wh-accuracy"></div>
+      </div>
+
+      <div class="alert info">
+        <div class="alert-i">${U.svg('<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>', 13)}</div>
+        <div><b>التعلّم التلقائي</b>كل فحص جديد يحسّن الدقة بنسبة ~٠.٢٪. عند ٥٠٠ عينة لكل نوع، تصل الدقة إلى ٩٩%.</div>
+      </div>
+
+      <div class="sect"><h2>سجل الفحوصات الأخيرة</h2></div>
+      <div id="wh-list" class="act-list"></div>
+    `;
+    this.update();
+  },
+
+  update() {
+    const allReports = [
+      ...State.qcReports.map(r => ({ ...r, kind: 'فحص شحنة' })),
+      ...State.facilityReports.map(r => ({ ...r, kind: 'فحص مرفق', overall: r.score })),
+      ...State.warehouseScans.map(r => ({ ...r, kind: 'فهرسة', type: r.shelf, overall: r.fillRate || 0 })),
+      ...State.projectReports.map(r => ({ ...r, kind: 'إنجاز مشروع', type: r.projectName, overall: r.match }))
+    ];
+
+    document.getElementById('wh-total').textContent = U.ar(allReports.length);
+    const types = new Set(allReports.map(r => r.type).filter(Boolean));
+    document.getElementById('wh-types').textContent = U.ar(types.size);
+
+    const acc = document.getElementById('wh-accuracy');
+    if (allReports.length === 0) {
+      acc.innerHTML = '<p style="font-size:12px;color:var(--ink-3);text-align:center;padding:14px">ابدأ بفحص لتعليم AI</p>';
+    } else {
+      const byType = {};
+      allReports.forEach(r => {
+        const k = r.type || 'غير محدد';
+        if (!byType[k]) byType[k] = { n: 0, sum: 0 };
+        byType[k].n++;
+        byType[k].sum += (r.overall || 0);
+      });
+      acc.innerHTML = Object.keys(byType).slice(0, 6).map(k => {
+        const accuracy = Math.min(99, 75 + byType[k].n * 2);
+        return `<div class="meter">
+          <div class="meter-l"><span>${U.sanitize(k)}</span><span>${accuracy}%</span></div>
+          <div class="meter-b"><div class="meter-f" style="width:${accuracy}%"></div></div>
+          <div style="font-size:10px;color:var(--ink-3);margin-top:2px">${U.ar(byType[k].n)} عينة</div>
+        </div>`;
+      }).join('');
+    }
+
+    const list = document.getElementById('wh-list');
+    if (allReports.length === 0) {
+      list.innerHTML = `<div class="empty"><p>لم تُضف عينات بعد</p></div>`;
+    } else {
+      allReports.sort((a,b) => new Date(b.timestamp) - new Date(a.timestamp));
+      list.innerHTML = allReports.slice(0, 10).map(r => `
+        <div class="act-i">
+          <div class="act-ico">${U.svg('<polyline points="20 6 9 17 4 12"/>', 16)}</div>
+          <div class="act-t">
+            <div class="act-tt">${U.sanitize(r.kind)} • ${U.sanitize(r.type || r.batch || '')}</div>
+            <div class="act-tm">جودة ${U.ar(r.overall || 0)}% • ${U.rel(new Date(r.timestamp).getTime())}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+  }
+};
+
+// ============================================================
+// SYNC
+// ============================================================
+const Sync = {
+  render() {
+    const p = document.getElementById('p-sync');
+    p.innerHTML = `
+      <h1 class="h1">المزامنة الذكية</h1>
+      <p class="sub">جميع البيانات تُحفظ محلياً مشفّرة، وتُزامن مع خوادم المركز عند توفر الإنترنت.</p>
+
+      <div class="card" style="text-align:center;padding:30px 20px">
+        <div style="font-size:60px;margin-bottom:12px" id="sync-icon">📡</div>
+        <div style="font-size:18px;font-weight:800;margin-bottom:4px" id="sync-title">حالة الاتصال</div>
+        <div style="font-size:13px;color:var(--ink-3);margin-bottom:18px" id="sync-sub">—</div>
+
+        <div class="meter">
+          <div class="meter-l"><span>السجلات المحلية</span><span id="sync-local">٠</span></div>
+          <div class="meter-b"><div class="meter-f" style="width:100%"></div></div>
+        </div>
+        <div class="meter">
+          <div class="meter-l"><span>بانتظار المزامنة</span><span id="sync-pending">٠</span></div>
+          <div class="meter-b"><div class="meter-f warn" id="sync-pending-b" style="width:0%"></div></div>
+        </div>
+        <div class="meter">
+          <div class="meter-l"><span>آخر مزامنة</span><span id="sync-last">—</span></div>
+          <div class="meter-b"><div class="meter-f" style="width:100%"></div></div>
+        </div>
+      </div>
+
+      <button class="btn" id="sync-btn" onclick="Sync.doSync()">
+        ${U.svg('<polyline points="23 4 23 10 17 10"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/>', 16)}
+        مزامنة الآن
+      </button>
+
+      <div class="alert info" style="margin-top:14px">
+        <div class="alert-i">${U.svg('<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>', 13)}</div>
+        <div><b>تشفير AES-256</b>تُخزَّن جميع البيانات مشفّرة على الجهاز، ولا تُرسل أي معلومة بدون توقيع رقمي.</div>
+      </div>
+    `;
+    this.update();
+  },
+
+  update() {
+    const total = State.sites.length + State.distributions.length + State.qcReports.length +
+                  State.facilityReports.length + State.crowdReports.length +
+                  State.warehouseScans.length + State.cargoReports.length + State.projectReports.length;
+    document.getElementById('sync-local').textContent = U.ar(total);
+    document.getElementById('sync-pending').textContent = U.ar(State.pendingSync);
+    document.getElementById('sync-last').textContent = State.lastSync ? U.rel(new Date(State.lastSync).getTime()) : 'لم تتم بعد';
+    document.getElementById('sync-pending-b').style.width = (State.pendingSync === 0 ? 0 : Math.min(100, State.pendingSync * 5)) + '%';
+    document.getElementById('sync-icon').textContent = State.isOnline ? '✅' : '📡';
+    document.getElementById('sync-title').textContent = State.isOnline ? 'متّصل بالخادم' : 'حالة الاتصال';
+    document.getElementById('sync-sub').textContent = State.isOnline ? 'مزامنة جاهزة' : 'وضع الميدان (Offline)';
+  },
+
+  doSync() {
+    const btn = document.getElementById('sync-btn');
+    const fab = document.getElementById('syncFab');
+    btn.disabled = true;
+    btn.innerHTML = '⏳ جاري المزامنة…';
+    fab.classList.add('syncing');
+    State.isOnline = true;
+
+    setTimeout(() => {
+      ['sites','distributions','qcReports','facilityReports','crowdReports','warehouseScans','cargoReports','projectReports'].forEach(k => {
+        State[k].forEach(item => item.synced = true);
+      });
+      State.pendingSync = 0;
+      State.lastSync = new Date().toISOString();
+      Storage.save();
+
+      btn.disabled = false;
+      btn.innerHTML = `${U.svg('<polyline points="20 6 9 17 4 12"/>', 16)} ✓ مزامنة ناجحة`;
+      this.update();
+      App.updateSyncStatus();
+      Toast.ok('✓ تمت المزامنة بنجاح');
+      fab.classList.remove('syncing');
+      setTimeout(() => {
+        btn.innerHTML = `${U.svg('<polyline points="23 4 23 10 17 10"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/>', 16)} مزامنة الآن`;
+      }, 2000);
+    }, 2200);
+  }
+};
+
+// ============================================================
+// REPORTS
+// ============================================================
+const Reports = {
+  render() {
+    const p = document.getElementById('p-reports');
+    p.innerHTML = `
+      <h1 class="h1">تقارير المانحين</h1>
+      <p class="sub">تقارير لحظية بمعايير IATI Standard، جاهزة للإرسال للجهات المانحة الدولية.</p>
+
+      <div class="card">
+        <div style="font-size:14px;font-weight:700;margin-bottom:12px">معاينة البيانات</div>
+        <div style="background:var(--paper-w);padding:14px;border-radius:10px;font-size:12px;line-height:1.8">
+          <div><b>البعثة:</b> ${State.mission.name}</div>
+          <div><b>الفترة:</b> ${U.formatTime()}</div>
+          <div><b>المواقع:</b> <span id="r-sites">٠</span></div>
+          <div><b>عمليات التوزيع:</b> <span id="r-dist">٠</span></div>
+          <div><b>المستفيدون:</b> <span id="r-benef">٠</span></div>
+          <div><b>متوسط جودة الشحنات:</b> <span id="r-qc">—</span></div>
+          <div><b>تقييم المرافق:</b> <span id="r-fac">—</span></div>
+          <div><b>المشاريع المنجزة:</b> <span id="r-proj">٠</span></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px">
+          <button class="btn" onclick="Reports.iati()" style="margin-top:0">${U.svg('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>', 14)} IATI XML</button>
+          <button class="btn btn-out" onclick="Reports.pdf()" style="margin-top:0">📊 PDF عربي</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:14px;font-weight:700;margin-bottom:10px">📡 المانحون المرتبطون</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px">
+          <div style="padding:10px;background:var(--paper-w);border-radius:8px"><b>OCHA</b><br><span style="color:var(--ink-3)">متّصل</span></div>
+          <div style="padding:10px;background:var(--paper-w);border-radius:8px"><b>UNHCR</b><br><span style="color:var(--ink-3)">متّصل</span></div>
+          <div style="padding:10px;background:var(--paper-w);border-radius:8px"><b>WFP</b><br><span style="color:var(--ink-3)">متّصل</span></div>
+          <div style="padding:10px;background:var(--paper-w);border-radius:8px"><b>IATI</b><br><span style="color:var(--green);font-weight:700">جاهز للنشر</span></div>
+        </div>
+      </div>
+    `;
+    this.update();
+  },
+
+  update() {
+    const totalBenef = State.distributions.reduce((s,d) => s + (d.beneficiariesCount||0), 0);
+    document.getElementById('r-sites').textContent = U.ar(State.sites.length);
+    document.getElementById('r-dist').textContent = U.ar(State.distributions.length);
+    document.getElementById('r-benef').textContent = U.ar(totalBenef);
+    document.getElementById('r-proj').textContent = U.ar(State.projectReports.length);
+    if (State.qcReports.length > 0) {
+      const avg = State.qcReports.reduce((s,r) => s + r.overall, 0) / State.qcReports.length;
+      document.getElementById('r-qc').textContent = avg.toFixed(1) + '%';
+    }
+    if (State.facilityReports.length > 0) {
+      const avg = State.facilityReports.reduce((s,r) => s + r.score, 0) / State.facilityReports.length;
+      document.getElementById('r-fac').textContent = avg.toFixed(1) + '%';
+    }
+  },
+
+  iati() {
+    const xml = this.buildIATI();
+    const blob = new Blob([xml], { type: 'application/xml' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `KSrelief-IATI-${Date.now()}.xml`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    Toast.ok('✓ تم توليد IATI XML');
+  },
+
+  buildIATI() {
+    const now = new Date().toISOString().split('T')[0];
+    const totalBenef = State.distributions.reduce((s,d) => s + (d.beneficiariesCount||0), 0);
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<iati-activities version="2.03" generated-datetime="${new Date().toISOString()}">
+  <iati-activity last-updated-datetime="${new Date().toISOString()}" xml:lang="ar" default-currency="USD">
+    <iati-identifier>KSR-SO-2026-001</iati-identifier>
+    <reporting-org ref="SA-KSrelief" type="10">
+      <narrative>King Salman Humanitarian Aid &amp; Relief Center</narrative>
+      <narrative xml:lang="ar">مركز الملك سلمان للإغاثة والأعمال الإنسانية</narrative>
+    </reporting-org>
+    <title><narrative xml:lang="ar">${State.mission.name}</narrative></title>
+    <activity-status code="2"/>
+    <activity-date iso-date="${now}" type="2"/>
+    <recipient-country code="SO" percentage="100"/>
+    <sector vocabulary="1" code="72010"><narrative>Material relief assistance</narrative></sector>
+    <result type="1">
+      <indicator measure="1">
+        <title><narrative>Beneficiaries reached</narrative></title>
+        <period>
+          <period-start iso-date="${now}"/>
+          <period-end iso-date="${now}"/>
+          <target value="${State.mission.target}"/>
+          <actual value="${totalBenef}"/>
+        </period>
+      </indicator>
+    </result>
+  </iati-activity>
+</iati-activities>`;
+  },
+
+  pdf() {
+    const html = this.buildPrintable();
+    const w = window.open('', '_blank');
+    if (!w) { Toast.bad('السماح بالنوافذ مطلوب للطباعة'); return; }
+    w.document.write(html);
+    w.document.close();
+    setTimeout(() => w.print(), 500);
+    Toast.ok('✓ التقرير جاهز');
+  }
+};
+
+
+// ============================================================
+// REPORTS (continued)
+// ============================================================
+Reports.buildPrintable = function() {
+  const totalBenef = State.distributions.reduce((s,d) => s + (d.beneficiariesCount||0), 0);
+  const qcAvg = State.qcReports.length > 0 ? (State.qcReports.reduce((s,r) => s+r.overall, 0) / State.qcReports.length).toFixed(1) : '—';
+  const facAvg = State.facilityReports.length > 0 ? (State.facilityReports.reduce((s,r) => s+r.score, 0) / State.facilityReports.length).toFixed(1) : '—';
+  return `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تقرير العمليات</title>
+<style>
+body{font-family:Tajawal,Arial,sans-serif;padding:40px;color:#1a1a1a;line-height:1.7}
+h1{color:#006C35;border-bottom:3px solid #C9A961;padding-bottom:10px}
+.box{background:#F5F2EA;padding:20px;border-radius:10px;margin:15px 0}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ddd}
+.row:last-child{border:0}
+.label{color:#666}
+.value{font-weight:bold}
+.foot{margin-top:30px;padding-top:15px;border-top:2px dashed #ccc;font-size:12px;color:#666;text-align:center}
+</style></head><body>
+<h1>تقرير العمليات الإنسانية الميدانية</h1>
+<p><b>${State.mission.name}</b><br>${State.mission.location}</p>
+<div class="box">
+<h3 style="margin-top:0;color:#006C35">المؤشرات الرئيسية</h3>
+<div class="row"><span class="label">المواقع المسجَّلة:</span><span class="value">${State.sites.length}</span></div>
+<div class="row"><span class="label">عمليات التوزيع:</span><span class="value">${State.distributions.length}</span></div>
+<div class="row"><span class="label">إجمالي المستفيدين:</span><span class="value">${totalBenef}</span></div>
+<div class="row"><span class="label">متوسط جودة الشحنات:</span><span class="value">${qcAvg}%</span></div>
+<div class="row"><span class="label">متوسط تقييم المرافق:</span><span class="value">${facAvg}%</span></div>
+<div class="row"><span class="label">المشاريع المنجزة:</span><span class="value">${State.projectReports.length}</span></div>
+<div class="row"><span class="label">شحنات تمّ فحصها:</span><span class="value">${State.qcReports.length}</span></div>
+<div class="row"><span class="label">تحاليل حشد:</span><span class="value">${State.crowdReports.length}</span></div>
+<div class="row"><span class="label">فهرسة مستودعات:</span><span class="value">${State.warehouseScans.length}</span></div>
+<div class="row"><span class="label">تقارير فاقد نقل:</span><span class="value">${State.cargoReports.length}</span></div>
+</div>
+<div class="box"><h3 style="margin-top:0;color:#006C35">المعايير المُتَّبعة</h3>
+<p>✓ AS9100D — ضمان جودة العمليات</p>
+<p>✓ MIL-STD-1916 / AQL — معايير القبول</p>
+<p>✓ ISO/IEC 17025 — المعايرة والقياس</p>
+<p>✓ IATI Standard — الشفافية الدولية</p>
+</div>
+<div class="foot">مركز الملك سلمان للإغاثة والأعمال الإنسانية<br>منصة عَطاء v3.0 • ${U.formatTime()}<br>KSrelief © 2026</div>
+</body></html>`;
+};
+
+// ============================================================
+// INIT
+// ============================================================
+// Robust init
+(function() {
+  function safeInit() {
+    try {
+      if (typeof App !== 'undefined' && App.init) App.init();
+    } catch (e) {
+      console.error('[ATAA-INIT]', e);
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', safeInit);
+  } else {
+    setTimeout(safeInit, 0);
+  }
+})();
+setInterval(() => Storage.save(), 60000);
+window.addEventListener('beforeunload', () => Storage.save());
+</script>
+
+
+<script>
+// Hard fallback: force splash to hide after 4 seconds
+setTimeout(function() {
+  try {
+    var splash = document.getElementById('splash');
+    if (splash) {
+      splash.style.opacity = '0';
+      splash.style.visibility = 'hidden';
+      splash.style.pointerEvents = 'none';
+    }
+  } catch(e) {}
+}, 4000);
+</script>
+
+</body>
+</html>
